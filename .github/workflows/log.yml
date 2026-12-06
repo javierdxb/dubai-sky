@@ -1,0 +1,44 @@
+name: Daily forecast log
+
+on:
+  schedule:
+    - cron: "0 2 * * *" # 02:00 UTC = 06:00 Dubai (GitHub may start it a little late)
+  workflow_dispatch:
+    inputs:
+      past_days:
+        description: "Also backfill this many previous days (0-92)"
+        required: false
+        default: "0"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: forecast-log
+  cancel-in-progress: false
+
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Fetch and log forecast
+        run: node scripts/log.mjs --past-days "${{ github.event.inputs.past_days || '0' }}"
+
+      - name: Commit log
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "Nothing new to commit."
+          else
+            git commit -m "Forecast log $(TZ=Asia/Dubai date +%F)"
+            git pull --rebase
+            git push
+          fi

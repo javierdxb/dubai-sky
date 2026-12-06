@@ -27,15 +27,21 @@ const hourOf = (t) => Number(t.slice(11, 13));
 const dateOf = (t) => t.slice(0, 10);
 
 // air, weather: the `hourly` objects returned by the Open-Meteo APIs.
-// Returns one entry per forecast day, starting today.
-export function scoreDays(air, weather, cfg = CONFIG) {
-  const today = dateOf(air.time[0]);
-  const dates = [...new Set(air.time.map(dateOf))].filter((d) => d >= today).slice(0, cfg.days);
+// Returns one entry per day from `from` (default: first day in the data), up to `count` days.
+// dayIndex = days after `today` (negative for past days), used for labels and confidence.
+export function scoreDays(air, weather, cfg = CONFIG, opts = {}) {
+  const first = dateOf(air.time[0]);
+  const from = opts.from ?? first;
+  const today = opts.today ?? from;
+  const count = opts.count ?? cfg.days;
+  const dates = [...new Set(air.time.map(dateOf))].filter((d) => d >= from).slice(0, count);
+  const daysAfter = (d) => Math.round((Date.parse(`${d}T00:00Z`) - Date.parse(`${today}T00:00Z`)) / 864e5);
 
   // Index weather by timestamp so the two APIs line up even if their ranges differ.
   const wIdx = new Map(weather.time.map((t, i) => [t, i]));
 
-  return dates.map((date, n) => {
+  return dates.map((date) => {
+    const n = daysAfter(date);
     const aIdx = air.time
       .map((t, i) => [t, i])
       .filter(([t]) => dateOf(t) === date && hourOf(t) >= cfg.windowStart && hourOf(t) < cfg.windowEnd)
@@ -81,7 +87,7 @@ export function scoreDays(air, weather, cfg = CONFIG) {
       reason = ["Very little haze", "Low haze", "Moderate haze", "Heavy haze"][base];
     }
 
-    const confidence = n <= 1 ? "High" : n === 2 ? "Medium" : "Low";
+    const confidence = n < 0 ? "Past" : n <= 1 ? "High" : n === 2 ? "Medium" : "Low";
 
     return {
       date,
@@ -96,10 +102,18 @@ export function scoreDays(air, weather, cfg = CONFIG) {
   });
 }
 
-export function apiUrls(cfg = CONFIG) {
+// pastDays > 0 also returns the previous days (used by the logger to backfill).
+export function apiUrls(cfg = CONFIG, pastDays = 0) {
   const common = `latitude=${cfg.location.lat}&longitude=${cfg.location.lon}&timezone=${encodeURIComponent(cfg.timezone)}`;
+  const airPast = pastDays > 0 ? `&past_days=${pastDays}` : "";
   return {
-    air: `https://air-quality-api.open-meteo.com/v1/air-quality?${common}&hourly=aerosol_optical_depth,dust,pm2_5,pm10&forecast_days=${cfg.days}`,
-    weather: `https://api.open-meteo.com/v1/forecast?${common}&hourly=relative_humidity_2m,cloud_cover,precipitation,wind_speed_10m&forecast_days=${cfg.days}&past_days=1`,
+    air: `https://air-quality-api.open-meteo.com/v1/air-quality?${common}&hourly=aerosol_optical_depth,dust,pm2_5,pm10&forecast_days=${cfg.days}${airPast}`,
+    // One extra past day so the first day's "rain in the previous 24 h" is complete.
+    weather: `https://api.open-meteo.com/v1/forecast?${common}&hourly=relative_humidity_2m,cloud_cover,precipitation,wind_speed_10m&forecast_days=${cfg.days}&past_days=${pastDays + 1}`,
   };
+}
+
+// Today's date in Dubai, as YYYY-MM-DD.
+export function todayIn(tz = CONFIG.timezone, now = new Date()) {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
 }

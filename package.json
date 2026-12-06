@@ -1,0 +1,8 @@
+{
+  "name": "dubai-sky",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "log": "node scripts/log.mjs"
+  }
+}
