@@ -1,0 +1,13 @@
+{
+  "name": "Dubai Sky",
+  "short_name": "Dubai Sky",
+  "description": "Will Dubai's sky be clear blue, blue, milky or gray? A 5-day forecast.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f6f8",
+  "theme_color": "#1f6fd1",
+  "icons": [
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

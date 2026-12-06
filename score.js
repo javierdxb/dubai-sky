@@ -1,0 +1,105 @@
+// Dubai Sky — scoring rules (version 1, first draft, not yet calibrated).
+// Shared by the web page and, later, the daily logger.
+
+export const CONFIG = {
+  location: { name: "Central Dubai (DIFC)", lat: 25.21, lon: 55.28 },
+  timezone: "Asia/Dubai",
+  windowStart: 10, // first hour included (10:00)
+  windowEnd: 16,   // first hour excluded (16:00)
+  days: 5,
+  // AOD thresholds (dimensionless, 550 nm), averaged over the window
+  aod: { clearBlue: 0.12, blue: 0.20, milky: 0.40 },
+  dustHigh: 150,        // µg/m³ near the surface
+  humidityHigh: 70,     // % relative humidity
+  rainWash: 2,          // mm in the 24 h before the window
+  rainWashMaxAod: 0.30, // rain only helps if AOD is not already high
+  cloudy: 60,           // % cloud cover for the Cloudy flag
+};
+
+export const VERDICTS = ["Clear blue", "Blue", "Milky", "Gray"];
+
+const mean = (xs) => {
+  const v = xs.filter((x) => typeof x === "number" && !Number.isNaN(x));
+  return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
+};
+const sum = (xs) => xs.filter((x) => typeof x === "number").reduce((a, b) => a + b, 0);
+const hourOf = (t) => Number(t.slice(11, 13));
+const dateOf = (t) => t.slice(0, 10);
+
+// air, weather: the `hourly` objects returned by the Open-Meteo APIs.
+// Returns one entry per forecast day, starting today.
+export function scoreDays(air, weather, cfg = CONFIG) {
+  const today = dateOf(air.time[0]);
+  const dates = [...new Set(air.time.map(dateOf))].filter((d) => d >= today).slice(0, cfg.days);
+
+  // Index weather by timestamp so the two APIs line up even if their ranges differ.
+  const wIdx = new Map(weather.time.map((t, i) => [t, i]));
+
+  return dates.map((date, n) => {
+    const aIdx = air.time
+      .map((t, i) => [t, i])
+      .filter(([t]) => dateOf(t) === date && hourOf(t) >= cfg.windowStart && hourOf(t) < cfg.windowEnd)
+      .map(([, i]) => i);
+    const wWin = aIdx.map((i) => wIdx.get(air.time[i])).filter((i) => i !== undefined);
+
+    const aod = mean(aIdx.map((i) => air.aerosol_optical_depth[i]));
+    const dust = mean(aIdx.map((i) => air.dust[i]));
+    const pm25 = mean(aIdx.map((i) => air.pm2_5[i]));
+    const pm10 = mean(aIdx.map((i) => air.pm10[i]));
+    const humidity = mean(wWin.map((i) => weather.relative_humidity_2m[i]));
+    const cloud = mean(wWin.map((i) => weather.cloud_cover[i]));
+    const wind = mean(wWin.map((i) => weather.wind_speed_10m[i]));
+
+    // Rain in the 24 hours before the window starts.
+    const start = Date.parse(`${date}T${String(cfg.windowStart).padStart(2, "0")}:00Z`);
+    const rain = sum(
+      weather.time
+        .map((t, i) => [Date.parse(`${t}Z`), weather.precipitation[i]])
+        .filter(([ts]) => ts >= start - 24 * 3600e3 && ts < start)
+        .map(([, p]) => p)
+    );
+
+    if (aod === null) {
+      return { date, dayIndex: n, level: null, verdict: "No data", reason: "Forecast unavailable", cloudy: false, values: {} };
+    }
+
+    let level = aod < cfg.aod.clearBlue ? 0 : aod < cfg.aod.blue ? 1 : aod < cfg.aod.milky ? 2 : 3;
+    const base = level;
+    let reason;
+
+    const dusty = dust !== null && dust > cfg.dustHigh;
+    const humid = humidity !== null && humidity > cfg.humidityHigh;
+    const washed = rain > cfg.rainWash && aod < cfg.rainWashMaxAod;
+
+    if (dusty || humid) {
+      level = Math.min(3, level + 1);
+      reason = dusty && humid ? "Dusty and humid" : dusty ? "High dust" : "Humid air thickens the haze";
+    } else if (washed) {
+      level = Math.max(0, level - 1);
+      reason = "Rain has washed the air";
+    } else {
+      reason = ["Very little haze", "Low haze", "Moderate haze", "Heavy haze"][base];
+    }
+
+    const confidence = n <= 1 ? "High" : n === 2 ? "Medium" : "Low";
+
+    return {
+      date,
+      dayIndex: n,
+      level,
+      verdict: VERDICTS[level],
+      reason,
+      cloudy: cloud !== null && cloud > cfg.cloudy,
+      confidence,
+      values: { aod, dust, pm25, pm10, humidity, cloud, wind, rain },
+    };
+  });
+}
+
+export function apiUrls(cfg = CONFIG) {
+  const common = `latitude=${cfg.location.lat}&longitude=${cfg.location.lon}&timezone=${encodeURIComponent(cfg.timezone)}`;
+  return {
+    air: `https://air-quality-api.open-meteo.com/v1/air-quality?${common}&hourly=aerosol_optical_depth,dust,pm2_5,pm10&forecast_days=${cfg.days}`,
+    weather: `https://api.open-meteo.com/v1/forecast?${common}&hourly=relative_humidity_2m,cloud_cover,precipitation,wind_speed_10m&forecast_days=${cfg.days}&past_days=1`,
+  };
+}
