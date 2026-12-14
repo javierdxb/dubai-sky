@@ -9,6 +9,10 @@ on:
         description: "Also backfill this many previous days (0-92)"
         required: false
         default: "0"
+      only:
+        description: "Only these cities, comma-separated (dubai, abu-dhabi, doha, riyadh, muscat). Empty = all"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -27,8 +31,12 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Fetch and log forecast
-        run: node scripts/log.mjs --past-days "${{ github.event.inputs.past_days || '0' }}"
+      - name: Fetch and log forecasts
+        run: node scripts/log.mjs --past-days "${{ github.event.inputs.past_days || '0' }}" --only "${{ github.event.inputs.only || '' }}"
+
+      - name: Fetch and log airport reports (METAR)
+        continue-on-error: true
+        run: node scripts/metar.mjs
 
       - name: Commit log
         run: |

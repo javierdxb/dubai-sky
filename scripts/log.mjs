@@ -1,20 +1,21 @@
 // Daily forecast logger. Run by GitHub Actions each morning (see .github/workflows/log.yml).
 //
-//   node scripts/log.mjs              -> log today's 5-day forecast
-//   node scripts/log.mjs --past-days 7 -> also backfill the previous 7 days
+//   node scripts/log.mjs                          -> log today's 5-day forecast for every city
+//   node scripts/log.mjs --past-days 14           -> also backfill the previous 14 days
+//   node scripts/log.mjs --only doha,riyadh       -> only these cities (slugs from CITIES)
 //
-// Writes:
-//   data/forecast-log.csv        one row per (run, target day)
-//   data/raw/<date>.json         the raw API responses, so days can be re-scored with new rules
+// Writes, per city:
+//   Dubai:  data/forecast-log.csv and data/raw/<date>.json   (original paths, unchanged)
+//   Others: data/cities/<slug>/forecast-log.csv and data/cities/<slug>/raw/<date>.json
 
 import { mkdir, writeFile, readFile, access } from "node:fs/promises";
-import { CONFIG, scoreDays, apiUrls, todayIn } from "../score.js";
+import { CITIES, cityConfig, scoreDays, apiUrls, todayIn } from "../score.js";
 
 const args = process.argv.slice(2);
-const pastIdx = args.indexOf("--past-days");
-const pastDays = pastIdx >= 0 ? Math.max(0, Math.min(92, Number(args[pastIdx + 1]) || 0)) : 0;
+const argVal = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
+const pastDays = Math.max(0, Math.min(92, Number(argVal("--past-days")) || 0));
+const only = (argVal("--only") || "").split(",").map((s) => s.trim()).filter(Boolean);
 
-const LOG = "data/forecast-log.csv";
 const COLUMNS = [
   "run_at_utc", "run_date", "target_date", "lead_days", "source", "rules",
   "verdict", "level", "reason", "cloudy",
@@ -42,19 +43,22 @@ async function getJson(url, tries = 3) {
   }
 }
 
-async function main() {
-  const now = new Date();
-  const runDate = todayIn(CONFIG.timezone, now);
-  const urls = apiUrls(CONFIG, pastDays);
+const paths = (city) => city.slug === "dubai"
+  ? { dir: "data", log: "data/forecast-log.csv", raw: "data/raw" }
+  : { dir: `data/cities/${city.slug}`, log: `data/cities/${city.slug}/forecast-log.csv`, raw: `data/cities/${city.slug}/raw` };
+
+async function logCity(city, now) {
+  const cfg = cityConfig(city);
+  const p = paths(city);
+  const runDate = todayIn(cfg.timezone, now);
+  const urls = apiUrls(cfg, pastDays);
   const [air, weather] = await Promise.all([getJson(urls.air), getJson(urls.weather)]);
 
-  await mkdir("data/raw", { recursive: true });
-  await writeFile(`data/raw/${runDate}.json`, JSON.stringify({ run_at_utc: now.toISOString(), urls, air, weather }));
+  await mkdir(p.raw, { recursive: true });
+  await writeFile(`${p.raw}/${runDate}.json`, JSON.stringify({ run_at_utc: now.toISOString(), city: city.slug, urls, air, weather }));
 
   const from = new Date(Date.parse(`${runDate}T00:00Z`) - pastDays * 864e5).toISOString().slice(0, 10);
-  const days = scoreDays(air.hourly, weather.hourly, CONFIG, {
-    from, today: runDate, count: pastDays + CONFIG.days,
-  });
+  const days = scoreDays(air.hourly, weather.hourly, cfg, { from, today: runDate, count: pastDays + cfg.days });
 
   const rows = days.map((d) => [
     now.toISOString(), runDate, d.date, d.dayIndex, d.dayIndex < 0 ? "backfill" : "forecast", RULES_VERSION,
@@ -63,16 +67,26 @@ async function main() {
     round(d.values.humidity, 0), round(d.values.cloud, 0), round(d.values.wind, 1), round(d.values.rain, 1),
   ].map(csvCell).join(","));
 
-  const header = (await exists(LOG)) ? "" : COLUMNS.join(",") + "\n";
-  const previous = header ? "" : await readFile(LOG, "utf8");
+  const had = await exists(p.log);
+  const previous = had ? await readFile(p.log, "utf8") : "";
   const sep = previous && !previous.endsWith("\n") ? "\n" : "";
-  await writeFile(LOG, previous + sep + header + rows.join("\n") + "\n");
+  await writeFile(p.log, previous + sep + (had ? "" : COLUMNS.join(",") + "\n") + (rows.length ? rows.join("\n") + "\n" : ""));
 
-  console.log(`Logged ${rows.length} rows for run ${runDate} (past days: ${pastDays}).`);
-  for (const d of days) console.log(`  ${d.date}  ${String(d.dayIndex).padStart(2)}  ${d.verdict.padEnd(10)} AOD ${round(d.values.aod, 2)}`);
+  console.log(`${city.slug}: logged ${rows.length} rows for run ${runDate} (past days: ${pastDays}).`);
+  for (const d of days) console.log(`  ${d.date}  ${String(d.dayIndex).padStart(3)}  ${d.verdict.padEnd(10)} AOD ${round(d.values.aod, 2)}`);
 }
 
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+async function main() {
+  const now = new Date();
+  const cities = only.length ? CITIES.filter((c) => only.includes(c.slug)) : CITIES;
+  if (!cities.length) throw new Error(`No city matches --only ${only.join(",")}`);
+  let failed = 0;
+  for (const city of cities) {
+    try { await logCity(city, now); }
+    catch (err) { failed++; console.error(`${city.slug}: FAILED`, err); }
+  }
+  // One city failing should not lose the others; fail the run only if every city failed.
+  if (failed === cities.length) process.exit(1);
+}
+
+main();

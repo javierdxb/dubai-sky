@@ -18,6 +18,24 @@ export const CONFIG = {
 
 export const VERDICTS = ["Clear blue", "Blue", "Milky", "Gray"];
 
+// Cities logged for calibration. Dubai is the reference city (scored daily by eye);
+// the others start with Dubai's thresholds and are checked against airport reports.
+// `icao` = the airport whose METAR reports are logged alongside the forecast.
+export const CITIES = [
+  { slug: "dubai",     name: "Central Dubai (DIFC)",      lat: 25.21, lon: 55.28, timezone: "Asia/Dubai",  icao: "OMDB" },
+  { slug: "abu-dhabi", name: "Abu Dhabi (Corniche)",      lat: 24.47, lon: 54.37, timezone: "Asia/Dubai",  icao: "OMAA" },
+  { slug: "doha",      name: "Doha (West Bay)",           lat: 25.32, lon: 51.53, timezone: "Asia/Qatar",  icao: "OTHH" },
+  { slug: "riyadh",    name: "Riyadh (Olaya)",            lat: 24.71, lon: 46.67, timezone: "Asia/Riyadh", icao: "OERK" },
+  { slug: "muscat",    name: "Muscat (Qurum)",            lat: 23.61, lon: 58.48, timezone: "Asia/Muscat", icao: "OOMS" },
+];
+
+// The scoring config for one city: Dubai's rules with that city's place and time zone.
+export const cityConfig = (city) => ({
+  ...CONFIG,
+  location: { name: city.name, lat: city.lat, lon: city.lon },
+  timezone: city.timezone,
+});
+
 const mean = (xs) => {
   const v = xs.filter((x) => typeof x === "number" && !Number.isNaN(x));
   return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
