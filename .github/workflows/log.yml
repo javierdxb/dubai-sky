@@ -38,6 +38,28 @@ jobs:
         continue-on-error: true
         run: node scripts/metar.mjs
 
+      # --- Free-source test (CAMS via ADS + MET Norway), run in parallel until the switch is decided ---
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Free sources - CAMS aerosol forecast (Copernicus ADS)
+        continue-on-error: true
+        env:
+          ADS_API_KEY: ${{ secrets.ADS_API_KEY }}
+        run: |
+          pip install --quiet cdsapi xarray netCDF4
+          export CITIES_JSON="$(node -e "import('./score.js').then(m=>console.log(JSON.stringify(m.CITIES)))")"
+          python scripts/alt/cams.py
+
+      - name: Free sources - MET Norway weather
+        continue-on-error: true
+        run: node scripts/alt/metno.mjs
+
+      - name: Free sources - score and log
+        continue-on-error: true
+        run: node scripts/alt/log-alt.mjs
+
       - name: Commit log
         run: |
           git config user.name "github-actions[bot]"
