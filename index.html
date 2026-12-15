@@ -34,6 +34,16 @@
   header { padding: 20px 4px 12px; }
   h1 { font-size: 28px; margin: 0; letter-spacing: -0.02em; }
   .sub { color: var(--quiet); font-size: 14px; margin-top: 2px; }
+  .cities { display: flex; gap: 8px; overflow-x: auto; padding: 4px 4px 10px; margin: 0 -4px; scrollbar-width: none; }
+  .cities::-webkit-scrollbar { display: none; }
+  .city {
+    flex: none; border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    font: inherit; font-size: 14px; padding: 7px 14px; border-radius: 999px; cursor: pointer;
+  }
+  .city[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .city small { font-size: 11px; opacity: 0.7; margin-left: 4px; }
+  .beta { background: #e8f0fb; color: #1d3f6e; border-radius: 12px; padding: 10px 12px; font-size: 14px; margin: 4px 0 8px; }
+  @media (prefers-color-scheme: dark) { .beta { background: #1c2b3d; color: #cfe0f5; } }
 
   .today {
     border-radius: 22px; padding: 22px 20px 20px; margin: 8px 0 16px; color: #fff;
@@ -84,6 +94,9 @@
   <div class="sub" id="sub">Loading forecast…</div>
 </header>
 
+<nav class="cities" id="cities" aria-label="City"></nav>
+<div id="betaNote"></div>
+
 <div id="notice"></div>
 <section id="today"></section>
 <section class="list" id="list"></section>
@@ -95,15 +108,26 @@
 </details>
 
 <footer>
-  Verdict for 10:00–16:00, central Dubai. Rules v1 — first draft, not yet calibrated.<br>
+  Verdict for 10:00–16:00 local time. Rules v1 — first draft, calibrated by eye in Dubai only.<br>
   Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0). Air quality from the
   <a href="https://atmosphere.copernicus.eu/">Copernicus Atmosphere Monitoring Service (CAMS)</a>.
 </footer>
 
 <script type="module">
-import { CONFIG, scoreDays, apiUrls } from "./score.js";
+import { CITIES, cityConfig, scoreDays, apiUrls } from "./score.js";
 
-const CACHE_KEY = "dubai-sky-cache-v1";
+const CITY_KEY = "dubai-sky-city";
+const shown = CITIES.filter((c) => c.status !== "hidden");
+const pick = () => {
+  const fromUrl = new URLSearchParams(location.search).get("city");
+  let saved = null;
+  try { saved = localStorage.getItem(CITY_KEY); } catch { /* storage unavailable */ }
+  return shown.find((c) => c.slug === fromUrl) || shown.find((c) => c.slug === saved) || shown[0];
+};
+let city = pick();
+let CONFIG = cityConfig(city);
+let CACHE_KEY = `dubai-sky-cache-v2-${city.slug}`;
+const shortName = (c) => (c.slug === "dubai" ? "Dubai" : c.name.replace(/ \(.*\)$/, ""));
 const $ = (id) => document.getElementById(id);
 
 const dayName = (date, n) => {
@@ -177,17 +201,40 @@ function render(days, fetchedAt, stale) {
       </tr>`).join("")}`;
 }
 
+function renderCities() {
+  $("cities").innerHTML = shown.map((c) => `<button class="city" data-slug="${c.slug}" aria-pressed="${c.slug === city.slug}">${shortName(c)}${c.status === "beta" ? "<small>beta</small>" : ""}</button>`).join("");
+  $("betaNote").innerHTML = city.status === "beta"
+    ? `<div class="beta"><strong>Beta.</strong> ${shortName(city)} uses Dubai's calibration and is still being checked against local airport reports. Treat the verdict as a rough guide.</div>`
+    : "";
+}
+
+$("cities").addEventListener("click", (e) => {
+  const b = e.target.closest(".city");
+  if (!b || b.dataset.slug === city.slug) return;
+  city = shown.find((c) => c.slug === b.dataset.slug);
+  CONFIG = cityConfig(city);
+  CACHE_KEY = `dubai-sky-cache-v2-${city.slug}`;
+  try { localStorage.setItem(CITY_KEY, city.slug); } catch { /* storage unavailable */ }
+  $("sub").textContent = "Loading forecast…";
+  main();
+});
+
+let seq = 0;
 async function main() {
-  const urls = apiUrls();
+  const my = ++seq; // ignore answers for a city the user has already switched away from
+  renderCities();
+  const urls = apiUrls(CONFIG);
   try {
     const [air, weather] = await Promise.all([fetchJson(urls.air), fetchJson(urls.weather)]);
+    if (my !== seq) return;
     const data = { fetchedAt: Date.now(), air: air.hourly, weather: weather.hourly };
     writeCache(data);
-    render(scoreDays(data.air, data.weather), data.fetchedAt, false);
+    render(scoreDays(data.air, data.weather, CONFIG), data.fetchedAt, false);
   } catch (err) {
+    if (my !== seq) return;
     const cached = readCache();
     if (cached) {
-      render(scoreDays(cached.air, cached.weather), cached.fetchedAt, true);
+      render(scoreDays(cached.air, cached.weather, CONFIG), cached.fetchedAt, true);
     } else {
       $("sub").textContent = "Forecast unavailable";
       $("notice").innerHTML = `<div class="notice">Couldn't load the forecast (${err.message}). Check your connection and reopen the app.</div>`;
