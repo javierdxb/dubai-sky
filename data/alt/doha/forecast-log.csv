@@ -1,0 +1,6 @@
+run_at_utc,run_date,target_date,lead_days,source,rules,verdict,level,reason,cloudy,aod,dust,pm2_5,pm10,humidity,cloud,wind,rain_24h,dust_aod,cloud_low_mid
+2026-12-15T19:14:05.997Z,2026-12-15,2026-12-15,0,forecast-alt,v1,Gray,3,Heavy haze,false,0.584,,44.6,97,25,0,8.7,0,0.322,0
+2026-12-15T19:14:05.997Z,2026-12-15,2026-12-16,1,forecast-alt,v1,Gray,3,Heavy haze,false,0.493,,72.4,172.8,50,10,9.9,0,0.215,0
+2026-12-15T19:14:05.997Z,2026-12-15,2026-12-17,2,forecast-alt,v1,Milky,2,Moderate haze,false,0.334,,43.3,86.1,45,36,17.5,0,0.127,0
+2026-12-15T19:14:05.997Z,2026-12-15,2026-12-18,3,forecast-alt,v1,Gray,3,Heavy haze,true,0.544,,48.4,199.6,43,63,16.6,0,0.239,48
+2026-12-15T19:14:05.997Z,2026-12-15,2026-12-19,4,forecast-alt,v1,Milky,2,Moderate haze,false,0.261,,60.5,286.2,42,0,18.7,0.1,0.148,0
