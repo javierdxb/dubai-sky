@@ -60,12 +60,14 @@ def main():
                 continue
             da = ds[short].sel(latitude=city["lat"], longitude=lon, method="nearest")
             vals = np.asarray(da.values, dtype=float).ravel()
+            # Valid time for every value, in the same order as da.values (dimension order varies by file).
             if "valid_time" in da.coords:
-                vt = np.broadcast_to(da["valid_time"].values, da.shape).ravel()
+                vt_da = da["valid_time"]
             else:
-                ref = next(da[c].values for c in ("forecast_reference_time", "time") if c in da.coords)
-                per = next(da[c].values for c in ("forecast_period", "step") if c in da.coords)
-                vt = (np.asarray(ref).reshape(-1, 1) + np.asarray(per).reshape(1, -1)).ravel() if np.ndim(per) else np.broadcast_to(ref, da.shape).ravel()
+                ref = next(c for c in ("forecast_reference_time", "time") if c in da.coords)
+                per = next((c for c in ("forecast_period", "step") if c in da.coords), None)
+                vt_da = da[ref] + da[per] if per else da[ref]
+            vt = xr.broadcast(vt_da, da)[0].transpose(*da.dims).values.ravel()
             for t, v in zip(vt, vals):
                 ts = dt.datetime.fromtimestamp(int(np.datetime64(t, "s").astype("int64")), dt.timezone.utc).astimezone(tz)
                 key = ts.strftime("%Y-%m-%dT%H:00")
