@@ -84,6 +84,17 @@
   th { color: var(--quiet); font-weight: 500; }
 
   .notice { background: #fff4d6; color: #5c4400; border-radius: 12px; padding: 10px 12px; font-size: 14px; margin: 8px 0; }
+  .plans { margin-top: 16px; background: var(--card); border-radius: 18px; padding: 14px 16px; }
+  .plans h2 { font-size: 17px; margin: 0 0 2px; }
+  .plans .sub { margin-bottom: 6px; }
+  .plan { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); color: inherit; text-decoration: none; }
+  .plan .t { font-weight: 600; }
+  .plan .n { color: var(--quiet); font-size: 14px; }
+  .plan .go { margin-left: auto; color: var(--clear-a); font-weight: 600; font-size: 14px; white-space: nowrap; }
+  .how p, .how li { font-size: 14px; line-height: 1.5; }
+  .how ul { padding-left: 18px; margin: 6px 0; }
+  .how ul.levels { list-style: none; padding-left: 0; }
+  .how .lvl { display: inline-block; width: 12px; height: 12px; border-radius: 4px; vertical-align: -1px; margin-right: 6px; }
   footer { color: var(--quiet); font-size: 12px; margin-top: 20px; padding: 0 4px; }
   footer a { color: inherit; }
 </style>
@@ -100,6 +111,7 @@
 <div id="notice"></div>
 <section id="today"></section>
 <section class="list" id="list"></section>
+<section id="plans"></section>
 
 <details id="detailsBox">
   <summary>The numbers behind it</summary>
@@ -107,14 +119,40 @@
   <p class="sub">Averages for 10:00–16:00. AOD = aerosol optical depth (haze in the whole air column). Dust, PM2.5 and PM10 in µg/m³. Rain = mm in the 24 h before 10:00.</p>
 </details>
 
+<details class="how">
+  <summary>How it works</summary>
+  <p>Whether the sky looks blue or gray doesn't depend on one weather figure but on several effects acting together. Dubai Sky combines them into one word for 10:00–16:00 local time.</p>
+  <ul>
+    <li><strong>Haze (AOD)</strong>: how much dust, pollution and moisture sits in the whole column of air above the city. This is the main ingredient, from the Copernicus atmosphere model.</li>
+    <li><strong>Humidity</strong>: moist air makes particles swell, so the haze looks thicker.</li>
+    <li><strong>Dust</strong>: desert dust near the ground grays the horizon.</li>
+    <li><strong>Rain</strong>: washes particles out of the air, often leaving a bluer day after.</li>
+    <li><strong>Cloud</strong>: shown separately as "cloudy", because clouds and haze are different things.</li>
+  </ul>
+  <p>The verdicts, from bluest to grayest:</p>
+  <ul class="levels">
+    <li><span class="lvl lv0"></span><strong>Clear blue</strong>: deep blue down to the horizon.</li>
+    <li><span class="lvl lv1"></span><strong>Blue</strong>: blue overhead, horizon a little paler.</li>
+    <li><span class="lvl lv2"></span><strong>Milky</strong>: pale or whitish, distant towers a bit soft.</li>
+    <li><span class="lvl lv3"></span><strong>Gray</strong>: grayish all over, skyline washed out.</li>
+  </ul>
+  <p>The rules are checked every day against what the Dubai skyline actually looked like, and against airport weather reports in every city. Cities marked <em>beta</em> use Dubai's calibration while they are being checked. Days 3–5 are less certain than today and tomorrow.</p>
+</details>
+
 <footer>
   Verdict for 10:00–16:00 local time. Rules v1 — first draft, calibrated by eye in Dubai only.<br>
-  Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0). Air quality from the
-  <a href="https://atmosphere.copernicus.eu/">Copernicus Atmosphere Monitoring Service (CAMS)</a>.
+  <span id="credits"></span>
 </footer>
 
 <script type="module">
-import { CITIES, cityConfig, scoreDays, apiUrls } from "./score.js?v=3";
+import { CITIES, cityConfig, scoreDays, apiUrls } from "./score.js?v=4";
+import { FEATURES, EXPERIENCES } from "./config.js?v=1";
+
+const PREVIEW_PLANS = new URLSearchParams(location.search).get("preview") === "affiliates";
+const CREDITS = {
+  live: `Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0). Air quality from the <a href="https://atmosphere.copernicus.eu/">Copernicus Atmosphere Monitoring Service (CAMS)</a>.`,
+  file: `Contains modified <a href="https://atmosphere.copernicus.eu/">Copernicus Atmosphere Monitoring Service</a> information. Weather data from <a href="https://api.met.no/">MET Norway</a> (CC BY 4.0).`,
+};
 
 const CITY_KEY = "dubai-sky-city";
 const shown = CITIES.filter((c) => c.status !== "hidden");
@@ -152,6 +190,21 @@ async function fetchJson(url) {
   return res.json();
 }
 
+function renderPlans(today) {
+  const set = EXPERIENCES[city.slug];
+  const on = FEATURES.affiliates || PREVIEW_PLANS;
+  if (!on || !set || today.level === null) { $("plans").innerHTML = ""; return; }
+  const items = (today.level <= 1 ? set.clear : set.hazy).filter((x) => x.url || PREVIEW_PLANS);
+  if (!items.length) { $("plans").innerHTML = ""; return; }
+  const heading = today.level <= 1 ? "A good day for the view" : "Good plans for a hazy day";
+  $("plans").innerHTML = `<div class="plans">
+    <h2>${heading}</h2>
+    <div class="sub">${PREVIEW_PLANS && !FEATURES.affiliates ? "Preview: partner links are not live yet." : "Partner links: we may earn a small commission, at no cost to you."}</div>
+    ${items.map((x) => `<a class="plan" ${x.url ? `href="${x.url}" target="_blank" rel="sponsored noopener"` : ""}>
+      <div><div class="t">${x.title}</div><div class="n">${x.note}</div></div><span class="go">${x.url ? "See options ›" : "Soon"}</span></a>`).join("")}
+  </div>`;
+}
+
 function render(days, fetchedAt, stale) {
   const when = new Date(fetchedAt).toLocaleString("en-GB", {
     weekday: "short", hour: "2-digit", minute: "2-digit", timeZone: CONFIG.timezone,
@@ -186,6 +239,8 @@ function render(days, fetchedAt, stale) {
         <div class="conf">${d.confidence} confidence</div>
       </div>
     </div>`).join("");
+
+  renderPlans(t);
 
   $("numbers").innerHTML = `
     <tr><th>Day</th><th>AOD</th><th>Dust</th><th>PM2.5</th><th>RH %</th><th>Cloud %</th><th>Rain</th></tr>
@@ -223,11 +278,20 @@ let seq = 0;
 async function main() {
   const my = ++seq; // ignore answers for a city the user has already switched away from
   renderCities();
-  const urls = apiUrls(CONFIG);
+  $("credits").innerHTML = CREDITS[FEATURES.dataMode] || CREDITS.live;
   try {
-    const [air, weather] = await Promise.all([fetchJson(urls.air), fetchJson(urls.weather)]);
+    let data;
+    if (FEATURES.dataMode === "file") {
+      // Forecast prepared each morning by the daily job; the hour stamp avoids stale phone caches.
+      const f = await fetchJson(`data/latest/${city.slug}.json?h=${Math.floor(Date.now() / 3600e3)}`);
+      if (Date.now() - Date.parse(f.generated_at) > 36 * 3600e3) throw new Error("forecast file is out of date");
+      data = { fetchedAt: Date.parse(f.generated_at), air: f.air, weather: f.weather };
+    } else {
+      const urls = apiUrls(CONFIG);
+      const [air, weather] = await Promise.all([fetchJson(urls.air), fetchJson(urls.weather)]);
+      data = { fetchedAt: Date.now(), air: air.hourly, weather: weather.hourly };
+    }
     if (my !== seq) return;
-    const data = { fetchedAt: Date.now(), air: air.hourly, weather: weather.hourly };
     writeCache(data);
     render(scoreDays(data.air, data.weather, CONFIG), data.fetchedAt, false);
   } catch (err) {

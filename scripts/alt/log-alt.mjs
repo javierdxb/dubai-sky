@@ -4,7 +4,7 @@
 //
 // Writes data/alt/<city>/forecast-log.csv (same columns as the main log plus dust_aod and cloud_low_mid).
 
-import { readFile, writeFile, access } from "node:fs/promises";
+import { readFile, writeFile, access, mkdir } from "node:fs/promises";
 import { CITIES, cityConfig, scoreDays, todayIn } from "../../score.js";
 
 const exists = (p) => access(p).then(() => true, () => false);
@@ -39,6 +39,14 @@ async function logCity(city, now) {
   // is off here and dust_aod is logged for calibration.
   const air = { ...cams.hourly, dust: cams.hourly.time.map(() => null) };
   const days = scoreDays(air, w, cfg, { from: runDate, today: runDate, count: cfg.days });
+
+  // The file the page reads in "file" data mode (config.js), once the site moves off Open-Meteo.
+  await mkdir("data/latest", { recursive: true });
+  await writeFile(`data/latest/${city.slug}.json`, JSON.stringify({
+    generated_at: now.toISOString(), city: city.slug,
+    source: "CAMS global forecast (Copernicus ADS) + MET Norway Locationforecast",
+    air, weather: w,
+  }));
 
   const inWin = (t, d) => t.startsWith(d) && Number(t.slice(11, 13)) >= cfg.windowStart && Number(t.slice(11, 13)) < cfg.windowEnd;
   const rows = days.map((d) => {
