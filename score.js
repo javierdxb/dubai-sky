@@ -6,6 +6,8 @@ export const CONFIG = {
   timezone: "Asia/Dubai",
   windowStart: 10, // first hour included (10:00)
   windowEnd: 16,   // first hour excluded (16:00)
+  morningStart: 7, // morning outlook window, 07:00–10:00
+  morningEnd: 10,
   days: 5,
   // AOD thresholds (dimensionless, 550 nm), averaged over the window
   aod: { clearBlue: 0.12, blue: 0.20, milky: 0.40 },
@@ -103,10 +105,44 @@ export function scoreDays(air, weather, cfg = CONFIG, opts = {}) {
       level = Math.max(0, level - 1);
       reason = "Rain has washed the air";
     } else {
-      reason = ["Very little haze", "Low haze", "Moderate haze", "Heavy haze"][base];
+      reason = ["Very little haze", "Light haze", "Moderate haze", "Heavy haze"][base];
     }
 
     const confidence = n < 0 ? "Past" : n <= 1 ? "High" : n === 2 ? "Medium" : "Low";
+
+    // Morning outlook (07:00–10:00): nights often trap humid, hazy air near the ground, which
+    // clears as the sun mixes the air. Same rules, applied to the morning hours.
+    const levelFor = (a, d, h) => {
+      if (a === null || a === undefined) return null;
+      let l = a < cfg.aod.clearBlue ? 0 : a < cfg.aod.blue ? 1 : a < cfg.aod.milky ? 2 : 3;
+      if ((d !== null && d !== undefined && d > cfg.dustHigh) || (h !== null && h !== undefined && h > cfg.humidityHigh)) l = Math.min(3, l + 1);
+      else if (washed) l = Math.max(0, l - 1);
+      return l;
+    };
+    const hourIdx = (h0, h1) => air.time.map((t, i) => [t, i]).filter(([t]) => dateOf(t) === date && hourOf(t) >= h0 && hourOf(t) < h1).map(([, i]) => i);
+    const mIdx = hourIdx(cfg.morningStart, cfg.morningEnd);
+    const mW = mIdx.map((i) => wIdx.get(air.time[i])).filter((i) => i !== undefined);
+    const mHumidity = mean(mW.map((i) => weather.relative_humidity_2m[i]));
+    const mLevel = levelFor(mean(mIdx.map((i) => air.aerosol_optical_depth[i])), mean(mIdx.map((i) => air.dust[i])), mHumidity);
+    let morning = null;
+    if (mLevel !== null) {
+      // First hour from the morning start at which the hourly level is no worse than midday's.
+      let clearsBy = null;
+      if (mLevel > level) {
+        for (const i of hourIdx(cfg.morningStart, cfg.windowEnd)) {
+          const w = wIdx.get(air.time[i]);
+          const l = levelFor(air.aerosol_optical_depth[i], air.dust[i], w === undefined ? null : weather.relative_humidity_2m[w]);
+          if (l !== null && l <= level) { clearsBy = hourOf(air.time[i]); break; }
+        }
+      }
+      morning = {
+        level: mLevel,
+        verdict: VERDICTS[mLevel],
+        humidity: mHumidity,
+        clearsBy,
+        trend: mLevel > level ? "hazier" : mLevel < level ? "clearer" : "same",
+      };
+    }
 
     return {
       date,
@@ -116,6 +152,7 @@ export function scoreDays(air, weather, cfg = CONFIG, opts = {}) {
       reason,
       cloudy: cloud !== null && cloud > cfg.cloudy,
       confidence,
+      morning,
       values: { aod, dust, pm25, pm10, humidity, cloud, wind, rain },
     };
   });

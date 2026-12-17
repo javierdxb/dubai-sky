@@ -52,6 +52,7 @@
   .today .label { font-size: 14px; opacity: 0.9; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; }
   .today .verdict { font-size: 44px; font-weight: 700; letter-spacing: -0.03em; margin: 4px 0 2px; }
   .today .reason { font-size: 17px; opacity: 0.95; }
+  .today .morning { font-size: 15px; opacity: 0.92; margin-top: 6px; }
   .today .meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
   .chip {
     font-size: 13px; padding: 4px 10px; border-radius: 999px;
@@ -136,6 +137,7 @@
     <li><span class="lvl lv2"></span><strong>Milky</strong>: pale or whitish, distant towers a bit soft.</li>
     <li><span class="lvl lv3"></span><strong>Gray</strong>: grayish all over, skyline washed out.</li>
   </ul>
+  <p><strong>Why mornings can look hazier.</strong> At night the desert cools fast, and cool, humid air gets trapped near the ground under warmer air, like a lid. Haze and moisture collect under that lid, so early mornings often look milky. As the sun heats the ground, the lid breaks, the air mixes upwards, humidity drops and the sky usually opens up by mid-morning. The main verdict is for midday (10:00–16:00); the line under it says how the morning compares.</p>
   <p>The rules are checked every day against what the Dubai skyline actually looked like, and against airport weather reports in every city. Cities marked <em>beta</em> use Dubai's calibration while they are being checked. Days 3–5 are less certain than today and tomorrow.</p>
 </details>
 
@@ -145,7 +147,7 @@
 </footer>
 
 <script type="module">
-import { CITIES, cityConfig, scoreDays, apiUrls } from "./score.js?v=4";
+import { CITIES, cityConfig, scoreDays, apiUrls } from "./score.js?v=5";
 import { FEATURES, EXPERIENCES } from "./config.js?v=2";
 
 const PREVIEW_PLANS = new URLSearchParams(location.search).get("preview") === "affiliates";
@@ -205,6 +207,18 @@ function renderPlans(today) {
   </div>`;
 }
 
+// One line on how the morning compares with the midday verdict.
+function morningLine(d) {
+  const m = d.morning;
+  if (!m) return "";
+  if (m.trend === "hazier") {
+    const by = m.clearsBy !== null ? `, clearing by about ${String(m.clearsBy).padStart(2, "0")}:00` : ", staying hazier than midday";
+    return `Morning: ${m.verdict}${m.humidity !== null && m.humidity > 65 ? " (humid)" : ""}${by}`;
+  }
+  if (m.trend === "clearer") return `Morning: ${m.verdict}, haze builds later`;
+  return "Similar from early morning";
+}
+
 function render(days, fetchedAt, stale) {
   const when = new Date(fetchedAt).toLocaleString("en-GB", {
     weekday: "short", hour: "2-digit", minute: "2-digit", timeZone: CONFIG.timezone,
@@ -217,9 +231,10 @@ function render(days, fetchedAt, stale) {
   const t = days[0];
   $("today").innerHTML = `
     <div class="today ${lvClass(t.level)} ${darkText(t.level) ? "dark-text" : ""}">
-      <div class="label">Today, 10:00–16:00</div>
+      <div class="label">Today · midday (10:00–16:00)</div>
       <div class="verdict">${t.verdict}</div>
       <div class="reason">${t.reason}</div>
+      ${morningLine(t) ? `<div class="morning">${morningLine(t)}</div>` : ""}
       <div class="meta">
         ${t.cloudy ? `<span class="chip">☁︎ Cloudy</span>` : ""}
         <span class="chip">AOD ${fmt(t.values.aod, 2)}</span>
@@ -232,7 +247,7 @@ function render(days, fetchedAt, stale) {
       <div class="swatch ${lvClass(d.level)}"></div>
       <div class="main">
         <div class="day">${dayName(d.date, d.dayIndex)}</div>
-        <div class="why">${d.reason}${d.cloudy ? " · cloudy" : ""}</div>
+        <div class="why">${d.reason}${d.cloudy ? " · cloudy" : ""}${d.morning && d.morning.trend === "hazier" ? ` · ${d.morning.verdict.toLowerCase()} morning` : ""}</div>
       </div>
       <div>
         <div class="v">${d.verdict}</div>
