@@ -8,7 +8,7 @@ export const FEATURES = {
   //   "live" = asks Open-Meteo from the phone (today, non-commercial)
   //   "file" = reads data/latest/<city>.json, prepared each morning by the daily job from the free
   //            sources (Copernicus + MET Norway). Used once the site moves to Cloudflare.
-  dataMode: "live",
+  dataMode: "file",
 };
 
 // Experiences suggested under today's verdict. `clear` shows on Clear blue and Blue days, `hazy` on
