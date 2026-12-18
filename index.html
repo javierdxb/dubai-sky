@@ -147,8 +147,8 @@
 </footer>
 
 <script type="module">
-import { CITIES, cityConfig, scoreDays, apiUrls } from "./score.js?v=5";
-import { FEATURES, EXPERIENCES } from "./config.js?v=3";
+import { CITIES, cityConfig, scoreDays, apiUrls, todayIn } from "./score.js?v=5";
+import { FEATURES, EXPERIENCES } from "./config.js?v=4";
 
 const PREVIEW_PLANS = new URLSearchParams(location.search).get("preview") === "affiliates";
 const CREDITS = {
@@ -289,6 +289,12 @@ $("cities").addEventListener("click", (e) => {
   main();
 });
 
+// Start the list at today in the city's own time zone; the saved forecast file also holds yesterday's hours.
+function scoreFrom(d) {
+  const today = todayIn(CONFIG.timezone);
+  return scoreDays(d.air, d.weather, CONFIG, { from: today, today });
+}
+
 let seq = 0;
 async function main() {
   const my = ++seq; // ignore answers for a city the user has already switched away from
@@ -308,12 +314,12 @@ async function main() {
     }
     if (my !== seq) return;
     writeCache(data);
-    render(scoreDays(data.air, data.weather, CONFIG), data.fetchedAt, false);
+    render(scoreFrom(data), data.fetchedAt, false);
   } catch (err) {
     if (my !== seq) return;
     const cached = readCache();
     if (cached) {
-      render(scoreDays(cached.air, cached.weather, CONFIG), cached.fetchedAt, true);
+      render(scoreFrom(cached), cached.fetchedAt, true);
     } else {
       $("sub").textContent = "Forecast unavailable";
       $("notice").innerHTML = `<div class="notice">Couldn't load the forecast (${err.message}). Check your connection and reopen the app.</div>`;
