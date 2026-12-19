@@ -1,0 +1,1071 @@
+{
+ "generated_at": "2026-12-19T17:02:49.625086+00:00",
+ "radius_km": 250,
+ "cities": {
+  "dubai": [
+   {
+    "site": "Saih_Salam",
+    "lon": 55.312783,
+    "lat": 24.829467,
+    "elev": 84.0,
+    "km": 42,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   },
+   {
+    "site": "DEWA_ResearchCentre",
+    "lon": 55.369125,
+    "lat": 24.766847,
+    "elev": 86.8,
+    "km": 50,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   },
+   {
+    "site": "Umm_Al_Quwain",
+    "lon": 55.658333,
+    "lat": 25.533333,
+    "elev": 20.0,
+    "km": 52,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   },
+   {
+    "site": "MAARCO",
+    "lon": 54.658833,
+    "lat": 24.700333,
+    "elev": 10.0,
+    "km": 84,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   },
+   {
+    "site": "Sir_Bu_Nuair",
+    "lon": 54.231269,
+    "lat": 25.217825,
+    "elev": 10.0,
+    "km": 106,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   },
+   {
+    "site": "Masdar_Institute",
+    "lon": 54.6166,
+    "lat": 24.4416,
+    "elev": 4.0,
+    "km": 109,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   },
+   {
+    "site": "Masdar_Institute_2",
+    "lon": 54.6166,
+    "lat": 24.4416,
+    "elev": 4.0,
+    "km": 109,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   },
+   {
+    "site": "Dhadnah",
+    "lon": 56.324717,
+    "lat": 25.512817,
+    "elev": 81.0,
+    "km": 110,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   },
+   {
+    "site": "SMART",
+    "lon": 55.612064,
+    "lat": 24.249321,
+    "elev": 250.0,
+    "km": 112,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   },
+   {
+    "site": "SMART_POL",
+    "lon": 55.612064,
+    "lat": 24.249321,
+    "elev": 250.0,
+    "km": 112,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   },
+   {
+    "site": "Al_Ain",
+    "lon": 55.705167,
+    "lat": 24.242167,
+    "elev": 283.0,
+    "km": 116,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   },
+   {
+    "site": "Al_Khaznah",
+    "lon": 55.100556,
+    "lat": 24.158611,
+    "elev": 192.0,
+    "km": 118,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   },
+   {
+    "site": "Khalifa_University",
+    "lon": 54.501108,
+    "lat": 24.418008,
+    "elev": 4.5,
+    "km": 118,
+    "AOD15": {
+     "points": 1096,
+     "days": 29,
+     "last": "2026-12-19",
+     "recent_days": [
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19"
+     ]
+    },
+    "AOD10": {
+     "points": 1480,
+     "days": 30,
+     "last": "2026-12-19",
+     "recent_days": [
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19"
+     ]
+    }
+   },
+   {
+    "site": "Dhabi",
+    "lon": 54.382778,
+    "lat": 24.480556,
+    "elev": 15.0,
+    "km": 122,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   },
+   {
+    "site": "Mussafa",
+    "lon": 54.466667,
+    "lat": 24.371667,
+    "elev": 10.0,
+    "km": 124,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   },
+   {
+    "site": "Abu_Dhabi",
+    "lon": 54.328889,
+    "lat": 24.476111,
+    "elev": 7.0,
+    "km": 126,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   },
+   {
+    "site": "Al_Dhafra",
+    "lon": 54.549667,
+    "lat": 24.254278,
+    "elev": 40.0,
+    "km": 129,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   },
+   {
+    "site": "Jabal_Hafeet",
+    "lon": 55.776383,
+    "lat": 24.058217,
+    "elev": 1059.0,
+    "km": 138,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   },
+   {
+    "site": "Zakum_Field",
+    "lon": 53.613167,
+    "lat": 24.835267,
+    "elev": 37.5,
+    "km": 173,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   },
+   {
+    "site": "Abu_Al_Bukhoosh",
+    "lon": 53.145833,
+    "lat": 25.495,
+    "elev": 24.5,
+    "km": 217,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   }
+  ],
+  "abu-dhabi": [
+   {
+    "site": "Dhabi",
+    "lon": 54.382778,
+    "lat": 24.480556,
+    "elev": 15.0,
+    "km": 2,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   },
+   {
+    "site": "Abu_Dhabi",
+    "lon": 54.328889,
+    "lat": 24.476111,
+    "elev": 7.0,
+    "km": 4,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   },
+   {
+    "site": "Khalifa_University",
+    "lon": 54.501108,
+    "lat": 24.418008,
+    "elev": 4.5,
+    "km": 14,
+    "AOD15": {
+     "points": 1096,
+     "days": 29,
+     "last": "2026-12-19",
+     "recent_days": [
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19"
+     ]
+    },
+    "AOD10": {
+     "points": 1480,
+     "days": 30,
+     "last": "2026-12-19",
+     "recent_days": [
+      "2026-12-14",
+      "2026-12-15",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19"
+     ]
+    }
+   },
+   {
+    "site": "Mussafa",
+    "lon": 54.466667,
+    "lat": 24.371667,
+    "elev": 10.0,
+    "km": 15,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   },
+   {
+    "site": "Masdar_Institute",
+    "lon": 54.6166,
+    "lat": 24.4416,
+    "elev": 4.0,
+    "km": 25,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   },
+   {
+    "site": "Masdar_Institute_2",
+    "lon": 54.6166,
+    "lat": 24.4416,
+    "elev": 4.0,
+    "km": 25,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   },
+   {
+    "site": "Al_Dhafra",
+    "lon": 54.549667,
+    "lat": 24.254278,
+    "elev": 40.0,
+    "km": 30,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   },
+   {
+    "site": "MAARCO",
+    "lon": 54.658833,
+    "lat": 24.700333,
+    "elev": 10.0,
+    "km": 39,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   },
+   {
+    "site": "Al_Khaznah",
+    "lon": 55.100556,
+    "lat": 24.158611,
+    "elev": 192.0,
+    "km": 82,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   },
+   {
+    "site": "Sir_Bu_Nuair",
+    "lon": 54.231269,
+    "lat": 25.217825,
+    "elev": 10.0,
+    "km": 84,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   },
+   {
+    "site": "Zakum_Field",
+    "lon": 53.613167,
+    "lat": 24.835267,
+    "elev": 37.5,
+    "km": 87,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   },
+   {
+    "site": "Saih_Salam",
+    "lon": 55.312783,
+    "lat": 24.829467,
+    "elev": 84.0,
+    "km": 103,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   },
+   {
+    "site": "DEWA_ResearchCentre",
+    "lon": 55.369125,
+    "lat": 24.766847,
+    "elev": 86.8,
+    "km": 106,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   },
+   {
+    "site": "SMART",
+    "lon": 55.612064,
+    "lat": 24.249321,
+    "elev": 250.0,
+    "km": 128,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   },
+   {
+    "site": "SMART_POL",
+    "lon": 55.612064,
+    "lat": 24.249321,
+    "elev": 250.0,
+    "km": 128,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   },
+   {
+    "site": "Al_Ain",
+    "lon": 55.705167,
+    "lat": 24.242167,
+    "elev": 283.0,
+    "km": 138,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   },
+   {
+    "site": "Al_Qlaa",
+    "lon": 53.033333,
+    "lat": 24.133333,
+    "elev": 5.0,
+    "km": 141,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   },
+   {
+    "site": "Jabal_Hafeet",
+    "lon": 55.776383,
+    "lat": 24.058217,
+    "elev": 1059.0,
+    "km": 150,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   },
+   {
+    "site": "Mezaira",
+    "lon": 53.75466,
+    "lat": 23.10452,
+    "elev": 201.0,
+    "km": 164,
+    "AOD15": {
+     "points": 1434,
+     "days": 27,
+     "last": "2026-12-19",
+     "recent_days": [
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19"
+     ]
+    },
+    "AOD10": {
+     "points": 1938,
+     "days": 31,
+     "last": "2026-12-19",
+     "recent_days": [
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19"
+     ]
+    }
+   },
+   {
+    "site": "Hamim",
+    "lon": 54.3,
+    "lat": 22.966667,
+    "elev": 105.0,
+    "km": 167,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   },
+   {
+    "site": "Abu_Al_Bukhoosh",
+    "lon": 53.145833,
+    "lat": 25.495,
+    "elev": 24.5,
+    "km": 168,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   },
+   {
+    "site": "Umm_Al_Quwain",
+    "lon": 55.658333,
+    "lat": 25.533333,
+    "elev": 20.0,
+    "km": 176,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   },
+   {
+    "site": "Dalma",
+    "lon": 52.331667,
+    "lat": 24.502222,
+    "elev": 16.0,
+    "km": 206,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   },
+   {
+    "site": "Dhadnah",
+    "lon": 56.324717,
+    "lat": 25.512817,
+    "elev": 81.0,
+    "km": 229,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   }
+  ],
+  "doha": [
+   {
+    "site": "Dalma",
+    "lon": 52.331667,
+    "lat": 24.502222,
+    "elev": 16.0,
+    "km": 122,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   },
+   {
+    "site": "Bahrain",
+    "lon": 50.609267,
+    "lat": 26.20805,
+    "elev": 25.0,
+    "km": 135,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   },
+   {
+    "site": "Abu_Al_Bukhoosh",
+    "lon": 53.145833,
+    "lat": 25.495,
+    "elev": 24.5,
+    "km": 163,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   },
+   {
+    "site": "Al_Qlaa",
+    "lon": 53.033333,
+    "lat": 24.133333,
+    "elev": 5.0,
+    "km": 201,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   },
+   {
+    "site": "Zakum_Field",
+    "lon": 53.613167,
+    "lat": 24.835267,
+    "elev": 37.5,
+    "km": 217,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   }
+  ],
+  "riyadh": [
+   {
+    "site": "Riyadh_Airport_SDSC",
+    "lon": 46.72171,
+    "lat": 24.925833,
+    "elev": 641.0,
+    "km": 25,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   },
+   {
+    "site": "Solar_Village",
+    "lon": 46.397286,
+    "lat": 24.906933,
+    "elev": 764.0,
+    "km": 35,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   }
+  ],
+  "muscat": [
+   {
+    "site": "Muscat",
+    "lon": 58.435667,
+    "lat": 23.606383,
+    "elev": 22.0,
+    "km": 5,
+    "AOD15": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    },
+    "AOD10": {
+     "points": 0,
+     "days": 0,
+     "last": null,
+     "recent_days": []
+    }
+   },
+   {
+    "site": "University_of_Nizwa",
+    "lon": 57.6741,
+    "lat": 22.9101,
+    "elev": 564.0,
+    "km": 113,
+    "AOD15": {
+     "points": 2416,
+     "days": 31,
+     "last": "2026-12-19",
+     "recent_days": [
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19"
+     ]
+    },
+    "AOD10": {
+     "points": 2933,
+     "days": 31,
+     "last": "2026-12-19",
+     "recent_days": [
+      "2026-12-15",
+      "2026-12-16",
+      "2026-12-17",
+      "2026-12-18",
+      "2026-12-19"
+     ]
+    }
+   }
+  ]
+ }
+}
