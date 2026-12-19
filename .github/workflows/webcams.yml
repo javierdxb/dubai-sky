@@ -1,0 +1,54 @@
+name: Webcam sky colour
+
+on:
+  schedule:
+    # 07, 09, 11 UTC = 11:00, 13:00, 15:00 in the UAE and Oman; 10:00, 12:00, 14:00 in Qatar and Riyadh
+    - cron: "0 7,9,11 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "discover (list webcams near each city) or measure"
+        required: false
+        default: "measure"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: webcams
+  cancel-in-progress: false
+
+jobs:
+  webcams:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Webcams
+        env:
+          WINDY_WEBCAMS_KEY: ${{ secrets.WINDY_WEBCAMS_KEY }}
+        run: |
+          pip install --quiet pillow
+          export CITIES_JSON="$(node -e "import('./score.js').then(m=>console.log(JSON.stringify(m.CITIES)))")"
+          python scripts/alt/webcams.py "${{ github.event.inputs.mode || 'measure' }}"
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "Nothing new to commit."
+          else
+            git commit -m "Webcam sky colour $(date -u +%FT%H:%MZ)"
+            git pull --rebase
+            git push
+          fi
