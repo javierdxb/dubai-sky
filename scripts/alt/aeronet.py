@@ -118,7 +118,7 @@ def log():
     chosen = json.load(open(path))
     tz_of = {c["slug"]: c["timezone"] for c in cities()}
     end = datetime.now(timezone.utc).date()
-    start = end - timedelta(days=4)
+    start = end - timedelta(days=int(os.environ.get("AERONET_DAYS", "4")))
     for slug, sites in chosen.items():
         if slug.startswith("_"):
             continue

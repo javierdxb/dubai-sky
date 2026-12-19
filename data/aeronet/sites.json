@@ -1,0 +1,5 @@
+{
+  "_note": "Active AERONET sites (probe 19 Dec 2026). Khalifa_University is 14 km from the Abu Dhabi point; Nizwa is 113 km inland from Muscat at 564 m, a reference only. No active site near Doha, Riyadh or Dubai.",
+  "abu-dhabi": ["Khalifa_University"],
+  "muscat": ["University_of_Nizwa"]
+}

@@ -60,6 +60,12 @@ jobs:
         continue-on-error: true
         run: node scripts/alt/log-alt.mjs
 
+      - name: Measured haze - AERONET sun photometers
+        continue-on-error: true
+        run: |
+          export CITIES_JSON="$(node -e "import('./score.js').then(m=>console.log(JSON.stringify(m.CITIES)))")"
+          python scripts/alt/aeronet.py log
+
       - name: Commit log
         run: |
           git config user.name "github-actions[bot]"
