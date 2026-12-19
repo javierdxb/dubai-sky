@@ -1,0 +1,20 @@
+{
+ "total": 1,
+ "webcams": [
+  {
+   "id": 1747985609,
+   "title": "Yas Island: Beach in Yas",
+   "status": "active",
+   "lastUpdatedOn": "2026-12-19T12:10:27.000Z",
+   "categories": [
+    "beach",
+    "meteo"
+   ],
+   "city": "Yas Island",
+   "region": "Abu Dhabi Emirate",
+   "lat": 24.50856,
+   "lon": 54.59031,
+   "page": "https://windy.com/webcams/1747985609"
+  }
+ ]
+}
