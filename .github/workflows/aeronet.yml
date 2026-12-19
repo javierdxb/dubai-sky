@@ -1,0 +1,39 @@
+name: AERONET measured haze
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "probe (find nearby sites) or log"
+        required: false
+        default: "probe"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aeronet
+  cancel-in-progress: false
+
+jobs:
+  aeronet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: AERONET
+        run: |
+          export CITIES_JSON="$(node -e "import('./score.js').then(m=>console.log(JSON.stringify(m.CITIES)))")"
+          python scripts/alt/aeronet.py "${{ github.event.inputs.mode || 'probe' }}"
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "Nothing new."; else
+            git commit -m "AERONET $(date -u +%F)"; git pull --rebase; git push; fi
