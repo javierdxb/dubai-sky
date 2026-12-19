@@ -1,0 +1,6 @@
+{
+  "_note": "Webcams measured three times a day. sky_band / horizon_band are 0-9 (top to bottom) of the image; all bands are logged anyway.",
+  "abu-dhabi": [
+    {"id": "1747985609", "title": "Yas Island: Beach in Yas", "sky_band": 0, "horizon_band": 4}
+  ]
+}
