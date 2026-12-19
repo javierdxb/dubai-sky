@@ -117,6 +117,27 @@ def discover():
             json.dump(out, f, indent=1)
         print(c["slug"], "found", len(cams), "of", res.get("total"))
 
+    # Country-wide listing too, in case the nearest webcams sit outside the radius.
+    for cc in ["AE", "QA", "OM", "SA"]:
+        allc, offset = [], 0
+        while offset < 200:
+            r = api({"countries": cc, "limit": 50, "offset": offset, "include": "categories,location,urls"})
+            got = r.get("webcams", [])
+            for cam in got:
+                loc = cam.get("location") or {}
+                allc.append({"id": cam.get("webcamId"), "title": cam.get("title"), "status": cam.get("status"),
+                             "lastUpdatedOn": cam.get("lastUpdatedOn"),
+                             "categories": [k.get("id") for k in cam.get("categories") or []],
+                             "city": loc.get("city"), "region": loc.get("region"),
+                             "lat": loc.get("latitude"), "lon": loc.get("longitude"),
+                             "page": (cam.get("urls") or {}).get("detail")})
+            offset += 50
+            if len(got) < 50:
+                break
+        with open(os.path.join(ROOT, "candidates", f"_country_{cc}.json"), "w") as f:
+            json.dump({"total": r.get("total"), "webcams": allc}, f, indent=1)
+        print(cc, "total", r.get("total"), "listed", len(allc))
+
 
 FIELDS = ["run_at_utc", "local_time", "webcam_id", "status", "image_updated",
           "sky_bright", "sky_sat", "sky_blue", "hz_bright", "hz_sat", "hz_blue", "bands_json"]
