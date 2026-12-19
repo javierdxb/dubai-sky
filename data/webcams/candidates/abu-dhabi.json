@@ -1,0 +1,90 @@
+{
+ "generated_at": "2026-12-19T16:54:15.608756+00:00",
+ "city": "abu-dhabi",
+ "radius_km": 40,
+ "total": 1,
+ "webcams": [
+  {
+   "id": 1747985609,
+   "title": "Yas Island: Beach in Yas",
+   "status": "active",
+   "lastUpdatedOn": "2026-12-19T12:10:27.000Z",
+   "categories": [
+    "beach",
+    "meteo"
+   ],
+   "lat": 24.50856,
+   "lon": 54.59031,
+   "city": "Yas Island",
+   "page": "https://windy.com/webcams/1747985609",
+   "now": {
+    "size": [
+     400,
+     224
+    ],
+    "bands": [
+     {
+      "bright": 86.1,
+      "sat": 0.0,
+      "blue": 0.0,
+      "tex": 1.6
+     },
+     {
+      "bright": 86.1,
+      "sat": 0.0,
+      "blue": 0.0,
+      "tex": 1.6
+     },
+     {
+      "bright": 86.1,
+      "sat": 0.0,
+      "blue": 0.0,
+      "tex": 1.6
+     },
+     {
+      "bright": 86.6,
+      "sat": 0.006,
+      "blue": -0.002,
+      "tex": 9.9
+     },
+     {
+      "bright": 92.1,
+      "sat": 0.003,
+      "blue": -0.0,
+      "tex": 25.9
+     },
+     {
+      "bright": 90.3,
+      "sat": 0.024,
+      "blue": -0.009,
+      "tex": 22.6
+     },
+     {
+      "bright": 87.8,
+      "sat": 0.017,
+      "blue": -0.009,
+      "tex": 15.2
+     },
+     {
+      "bright": 86.1,
+      "sat": 0.0,
+      "blue": 0.0,
+      "tex": 1.6
+     },
+     {
+      "bright": 86.1,
+      "sat": 0.0,
+      "blue": 0.0,
+      "tex": 1.6
+     },
+     {
+      "bright": 86.1,
+      "sat": 0.0,
+      "blue": 0.0,
+      "tex": 1.6
+     }
+    ]
+   }
+  }
+ ]
+}
