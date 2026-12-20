@@ -1,4 +1,4 @@
-// Dubai Sky — scoring rules (version 1, first draft, not yet calibrated).
+// Gulf Skyline — scoring rules (version 1, first draft, not yet calibrated).
 // Shared by the web page and, later, the daily logger.
 
 export const CONFIG = {

@@ -1,7 +1,7 @@
 {
-  "name": "Dubai Sky",
-  "short_name": "Dubai Sky",
-  "description": "Will Dubai's sky be clear blue, blue, milky or gray? A 5-day forecast.",
+  "name": "Gulf Skyline",
+  "short_name": "Gulf Skyline",
+  "description": "Will the sky be clear blue, blue, milky or gray? A 5-day midday forecast for Dubai and the Gulf.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#f4f6f8",

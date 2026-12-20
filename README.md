@@ -1,4 +1,4 @@
-# Dubai Sky
+# Gulf Skyline
 
 Forecasts whether the daytime sky (10:00–16:00 local time) will look **Clear blue**, **Blue**, **Milky** or **Gray** over the next 5 days.
 
