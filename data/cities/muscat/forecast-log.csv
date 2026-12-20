@@ -58,3 +58,8 @@ run_at_utc,run_date,target_date,lead_days,source,rules,verdict,level,reason,clou
 2026-12-19T02:35:23.724Z,2026-12-19,2026-12-21,2,forecast,v1,Clear blue,0,Very little haze,false,0.08,5.5,9.1,15.3,45,0,16.3,0
 2026-12-19T02:35:23.724Z,2026-12-19,2026-12-22,3,forecast,v1,Clear blue,0,Very little haze,false,0.077,5.8,9.6,15.6,39,6,17.6,0
 2026-12-19T02:35:23.724Z,2026-12-19,2026-12-23,4,forecast,v1,Clear blue,0,Very little haze,false,0.095,6,11.6,18.5,39,0,15.4,0
+2026-12-20T02:29:59.950Z,2026-12-20,2026-12-20,0,forecast,v1,Blue,1,Light haze,false,0.195,79.2,23.2,66.4,53,9,32.1,0.1
+2026-12-20T02:29:59.950Z,2026-12-20,2026-12-21,1,forecast,v1,Clear blue,0,Very little haze,false,0.098,3.7,11.1,16.3,46,0,16.4,0
+2026-12-20T02:29:59.950Z,2026-12-20,2026-12-22,2,forecast,v1,Clear blue,0,Very little haze,false,0.08,6.5,10.8,17.4,38,3,16.3,0
+2026-12-20T02:29:59.950Z,2026-12-20,2026-12-23,3,forecast,v1,Clear blue,0,Very little haze,false,0.097,5.7,11.9,18.6,34,0,15.4,0
+2026-12-20T02:29:59.950Z,2026-12-20,2026-12-24,4,forecast,v1,Clear blue,0,Very little haze,false,0.092,5.8,11.7,18.3,40,4,14.2,0
