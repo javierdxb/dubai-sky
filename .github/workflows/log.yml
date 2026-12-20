@@ -60,6 +60,10 @@ jobs:
         continue-on-error: true
         run: node scripts/alt/log-alt.mjs
 
+      - name: Verdict files for the iPhone widget
+        continue-on-error: true
+        run: node scripts/verdicts.mjs
+
       - name: Measured haze - AERONET sun photometers
         continue-on-error: true
         run: |
