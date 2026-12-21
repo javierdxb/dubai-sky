@@ -57,3 +57,5 @@ date,level,city,points,aod550_mean,aod550_min,aod550_max,angstrom_mean
 2026-12-18,AOD15,abu-dhabi,21,0.212,0.164,0.326,0.85
 2026-12-19,AOD10,abu-dhabi,12,0.389,0.29,0.657,1.01
 2026-12-19,AOD15,abu-dhabi,6,0.354,0.29,0.448,1.05
+2026-12-20,AOD10,abu-dhabi,34,0.161,0.093,0.23,0.93
+2026-12-20,AOD15,abu-dhabi,6,0.13,0.093,0.151,1.11
