@@ -1,0 +1,36 @@
+name: Daily reel
+
+# Draws today's 10 s Instagram reel from data/verdicts/dubai.json and puts it on the
+# "daily-reel" release, always under the same link:
+# https://github.com/javierdxb/dubai-sky/releases/download/daily-reel/dubai-today.mp4
+on:
+  workflow_run:
+    workflows: ["Daily forecast log"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  reel:
+    runs-on: ubuntu-latest
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Tools and fonts
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libcairo2 fontconfig > /dev/null
+          pip install -q cairocffi
+          mkdir -p ~/.local/share/fonts && cp scripts/reel/fonts/*.otf ~/.local/share/fonts/ && fc-cache -f
+      - name: Draw the reel
+        run: python3 scripts/reel/reel.py dubai
+      - name: Put it on the daily-reel release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view daily-reel > /dev/null 2>&1 || gh release create daily-reel --title "Daily reel" --notes "Today's Gulf Skyline reel. Replaced every morning." --latest=false
+          gh release upload daily-reel out/reel/dubai-today.mp4 out/reel/dubai-cover.png --clobber
+          echo "Reel: https://github.com/${GITHUB_REPOSITORY}/releases/download/daily-reel/dubai-today.mp4" >> "$GITHUB_STEP_SUMMARY"
