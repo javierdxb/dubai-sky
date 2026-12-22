@@ -1,0 +1,97 @@
+{
+ "generated_at": "2026-12-22T05:03:33.569Z",
+ "city": "muscat",
+ "name": "Muscat (Qurum)",
+ "version": "v0",
+ "west_point": {
+  "lat": 23.374850649296885,
+  "lon": 57.9504462490683
+ },
+ "days": [
+  {
+   "date": "2026-12-22",
+   "sunset": "17:25",
+   "score": 3,
+   "label": "Clean",
+   "reason": "Clean air",
+   "inputs": {
+    "aod": 0.06134704872965813,
+    "high": 0,
+    "mid": 0,
+    "low": 0,
+    "rh": 33,
+    "westLow": 0.8,
+    "westMid": 0,
+    "westHigh": 0
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "sunset": "17:26",
+   "score": 3,
+   "label": "Clean",
+   "reason": "Clean air",
+   "inputs": {
+    "aod": 0.060685206204652786,
+    "high": 0,
+    "mid": 0,
+    "low": 0,
+    "rh": 44.1,
+    "westLow": 0,
+    "westMid": 0,
+    "westHigh": 0
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "sunset": "17:26",
+   "score": 3,
+   "label": "Clean",
+   "reason": "Clean air",
+   "inputs": {
+    "aod": 0.08362549543380737,
+    "high": 0,
+    "mid": 0.8,
+    "low": 0,
+    "rh": 43.2,
+    "westLow": 18.7,
+    "westMid": 1.6,
+    "westHigh": 0
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "sunset": "17:27",
+   "score": 3,
+   "label": "Clean",
+   "reason": "Clean air",
+   "inputs": {
+    "aod": 0.08111567795276642,
+    "high": 0,
+    "mid": 0,
+    "low": 0,
+    "rh": 47.4,
+    "westLow": 9.4,
+    "westMid": 0,
+    "westHigh": 0
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "sunset": "17:27",
+   "score": 2.5,
+   "label": "Clean",
+   "reason": "",
+   "inputs": {
+    "aod": null,
+    "high": 0,
+    "mid": 0,
+    "low": 0,
+    "rh": 33.2,
+    "westLow": 0,
+    "westMid": 0,
+    "westHigh": 0
+   }
+  }
+ ]
+}

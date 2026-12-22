@@ -1,0 +1,97 @@
+{
+ "generated_at": "2026-12-22T05:03:31.794Z",
+ "city": "dubai",
+ "name": "Central Dubai (DIFC)",
+ "version": "v0",
+ "west_point": {
+  "lat": 24.97179940279105,
+  "lon": 54.74537982775788
+ },
+ "days": [
+  {
+   "date": "2026-12-22",
+   "sunset": "17:35",
+   "score": 3,
+   "label": "Clean",
+   "reason": "Clean air",
+   "inputs": {
+    "aod": 0.07552008330821991,
+    "high": 0,
+    "mid": 0,
+    "low": 0,
+    "rh": 38.7,
+    "westLow": 0,
+    "westMid": 0,
+    "westHigh": 0
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "sunset": "17:35",
+   "score": 3,
+   "label": "Clean",
+   "reason": "Clean air",
+   "inputs": {
+    "aod": 0.09283880889415741,
+    "high": 0,
+    "mid": 0,
+    "low": 0,
+    "rh": 42.5,
+    "westLow": 0,
+    "westMid": 0.8,
+    "westHigh": 0
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "sunset": "17:36",
+   "score": 3,
+   "label": "Clean",
+   "reason": "Clean air",
+   "inputs": {
+    "aod": 0.12023952603340149,
+    "high": 0,
+    "mid": 0,
+    "low": 0,
+    "rh": 35.7,
+    "westLow": 3.9,
+    "westMid": 5.5,
+    "westHigh": 0
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "sunset": "17:36",
+   "score": 3,
+   "label": "Clean",
+   "reason": "Clean air",
+   "inputs": {
+    "aod": 0.09230069816112518,
+    "high": 0,
+    "mid": 0,
+    "low": 0,
+    "rh": 44.3,
+    "westLow": 0,
+    "westMid": 0,
+    "westHigh": 0
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "sunset": "17:37",
+   "score": 2.5,
+   "label": "Clean",
+   "reason": "",
+   "inputs": {
+    "aod": null,
+    "high": 0,
+    "mid": 0.8,
+    "low": 0,
+    "rh": 37.2,
+    "westLow": 0,
+    "westMid": 0.8,
+    "westHigh": 0
+   }
+  }
+ ]
+}

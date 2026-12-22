@@ -1,0 +1,97 @@
+{
+ "generated_at": "2026-12-22T05:03:32.390Z",
+ "city": "abu-dhabi",
+ "name": "Abu Dhabi (Corniche)",
+ "version": "v0",
+ "west_point": {
+  "lat": 24.233242944610094,
+  "lon": 53.83776977868704
+ },
+ "days": [
+  {
+   "date": "2026-12-22",
+   "sunset": "17:40",
+   "score": 3,
+   "label": "Clean",
+   "reason": "Clean air",
+   "inputs": {
+    "aod": 0.08146493136882782,
+    "high": 0,
+    "mid": 0,
+    "low": 0,
+    "rh": 38.1,
+    "westLow": 0,
+    "westMid": 0,
+    "westHigh": 0
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "sunset": "17:41",
+   "score": 3,
+   "label": "Clean",
+   "reason": "Clean air",
+   "inputs": {
+    "aod": 0.15772388875484467,
+    "high": 0,
+    "mid": 7.8,
+    "low": 28.1,
+    "rh": 66,
+    "westLow": 14.8,
+    "westMid": 7,
+    "westHigh": 0
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "sunset": "17:41",
+   "score": 3,
+   "label": "Clean",
+   "reason": "Clean air",
+   "inputs": {
+    "aod": 0.19781145453453064,
+    "high": 0,
+    "mid": 3.1,
+    "low": 0,
+    "rh": 65.1,
+    "westLow": 18,
+    "westMid": 1.6,
+    "westHigh": 0
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "sunset": "17:42",
+   "score": 3,
+   "label": "Clean",
+   "reason": "Clean air",
+   "inputs": {
+    "aod": 0.13656778633594513,
+    "high": 0,
+    "mid": 0.8,
+    "low": 0,
+    "rh": 46.7,
+    "westLow": 0,
+    "westMid": 0.8,
+    "westHigh": 0
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "sunset": "17:42",
+   "score": 2.5,
+   "label": "Clean",
+   "reason": "",
+   "inputs": {
+    "aod": null,
+    "high": 0,
+    "mid": 0,
+    "low": 0,
+    "rh": 39.8,
+    "westLow": 0,
+    "westMid": 0,
+    "westHigh": 0
+   }
+  }
+ ]
+}
