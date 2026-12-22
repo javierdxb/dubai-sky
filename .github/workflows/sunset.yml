@@ -1,0 +1,29 @@
+name: Sunset score (manual run)
+
+# The daily log runs scripts/sunset.mjs every morning. This runs it by hand, for testing.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: forecast-log
+  cancel-in-progress: false
+
+jobs:
+  sunset:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Sunset score
+        run: node scripts/sunset.mjs
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898299+github-actions[bot]@users.noreply.github.com"
+          git add data/sunset
+          git diff --cached --quiet || (git commit -m "Sunset score (manual run)" && git push)

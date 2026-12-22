@@ -60,6 +60,10 @@ jobs:
         continue-on-error: true
         run: node scripts/alt/log-alt.mjs
 
+      - name: Sunset score (v0)
+        continue-on-error: true
+        run: node scripts/sunset.mjs
+
       - name: Verdict files for the iPhone widget
         continue-on-error: true
         run: node scripts/verdicts.mjs
