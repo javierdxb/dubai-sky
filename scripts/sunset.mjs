@@ -58,8 +58,10 @@ export function scoreSunset(x) {
 
   // 1. Clarity of the air sets the base.
   let s = aod < 0.15 ? 3 : aod < 0.25 ? 2.75 : aod < 0.35 ? 2.25 : aod < 0.5 ? 1.75 : 1.25;
-  if (aod >= 0.35) notes.push("hazy: the sun fades before it reaches the horizon");
-  else if (aod < 0.2) notes.push("clean air");
+  if (typeof x.aod !== "number") notes.push("no haze forecast yet for this evening");
+  else if (aod >= 0.35) notes.push("hazy: the sun fades before it reaches the horizon");
+  else if (aod >= 0.2) notes.push("light haze softens the colours");
+  else notes.push("clean air");
 
   // 2. Clouds to catch the colour, damped by haze.
   const damp = aod < 0.3 ? 1 : aod < 0.5 ? 0.7 : 0.4;
