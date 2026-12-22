@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T02:48:19.018Z",
+ "generated_at": "2026-12-22T02:45:30.179Z",
  "city": "dubai",
  "name": "Central Dubai (DIFC)",
  "status": "live",
@@ -7,26 +7,12 @@
  "window": "10:00-16:00",
  "days": [
   {
-   "date": "2026-12-21",
-   "verdict": "Blue",
-   "level": 1,
-   "reason": "Light haze",
-   "cloudy": false,
-   "aod": 0.176,
-   "morning": {
-    "verdict": "Blue",
-    "level": 1,
-    "clearsBy": null,
-    "trend": "same"
-   }
-  },
-  {
    "date": "2026-12-22",
    "verdict": "Clear blue",
    "level": 0,
    "reason": "Very little haze",
    "cloudy": false,
-   "aod": 0.08,
+   "aod": 0.089,
    "morning": {
     "verdict": "Clear blue",
     "level": 0,
@@ -40,12 +26,12 @@
    "level": 0,
    "reason": "Very little haze",
    "cloudy": false,
-   "aod": 0.099,
+   "aod": 0.112,
    "morning": {
-    "verdict": "Clear blue",
-    "level": 0,
-    "clearsBy": null,
-    "trend": "same"
+    "verdict": "Blue",
+    "level": 1,
+    "clearsBy": 7,
+    "trend": "hazier"
    }
   },
   {
@@ -54,7 +40,7 @@
    "level": 0,
    "reason": "Very little haze",
    "cloudy": false,
-   "aod": 0.114,
+   "aod": 0.118,
    "morning": {
     "verdict": "Clear blue",
     "level": 0,
@@ -68,7 +54,21 @@
    "level": 1,
    "reason": "Light haze",
    "cloudy": false,
-   "aod": 0.152,
+   "aod": 0.132,
+   "morning": {
+    "verdict": "Clear blue",
+    "level": 0,
+    "clearsBy": null,
+    "trend": "clearer"
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "verdict": "Blue",
+   "level": 1,
+   "reason": "Light haze",
+   "cloudy": false,
+   "aod": 0.157,
    "morning": {
     "verdict": "Blue",
     "level": 1,

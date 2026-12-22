@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T02:48:19.018Z",
+ "generated_at": "2026-12-22T02:45:30.179Z",
  "city": "riyadh",
  "name": "Riyadh (Olaya)",
  "status": "hidden",
@@ -7,43 +7,29 @@
  "window": "10:00-16:00",
  "days": [
   {
-   "date": "2026-12-21",
-   "verdict": "Gray",
-   "level": 3,
-   "reason": "Heavy haze",
-   "cloudy": false,
-   "aod": 0.401,
-   "morning": {
-    "verdict": "Blue",
-    "level": 1,
-    "clearsBy": null,
-    "trend": "clearer"
-   }
-  },
-  {
    "date": "2026-12-22",
    "verdict": "Milky",
    "level": 2,
    "reason": "Moderate haze",
    "cloudy": false,
-   "aod": 0.361,
+   "aod": 0.368,
    "morning": {
-    "verdict": "Blue",
-    "level": 1,
+    "verdict": "Milky",
+    "level": 2,
     "clearsBy": null,
-    "trend": "clearer"
+    "trend": "same"
    }
   },
   {
    "date": "2026-12-23",
-   "verdict": "Milky",
-   "level": 2,
-   "reason": "Moderate haze",
+   "verdict": "Gray",
+   "level": 3,
+   "reason": "Heavy haze",
    "cloudy": false,
-   "aod": 0.382,
+   "aod": 0.439,
    "morning": {
-    "verdict": "Clear blue",
-    "level": 0,
+    "verdict": "Blue",
+    "level": 1,
     "clearsBy": null,
     "trend": "clearer"
    }
@@ -54,10 +40,10 @@
    "level": 2,
    "reason": "Moderate haze",
    "cloudy": false,
-   "aod": 0.284,
+   "aod": 0.307,
    "morning": {
-    "verdict": "Clear blue",
-    "level": 0,
+    "verdict": "Blue",
+    "level": 1,
     "clearsBy": null,
     "trend": "clearer"
    }
@@ -68,10 +54,24 @@
    "level": 2,
    "reason": "Moderate haze",
    "cloudy": false,
-   "aod": 0.24,
+   "aod": 0.215,
    "morning": {
     "verdict": "Clear blue",
     "level": 0,
+    "clearsBy": null,
+    "trend": "clearer"
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "verdict": "Gray",
+   "level": 3,
+   "reason": "Heavy haze",
+   "cloudy": true,
+   "aod": 0.554,
+   "morning": {
+    "verdict": "Blue",
+    "level": 1,
     "clearsBy": null,
     "trend": "clearer"
    }
