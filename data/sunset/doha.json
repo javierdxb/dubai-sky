@@ -1,30 +1,13 @@
 {
- "generated_at": "2026-12-22T05:03:32.979Z",
+ "generated_at": "2026-12-23T02:43:27.656Z",
  "city": "doha",
  "name": "Doha (West Bay)",
  "version": "v0",
  "west_point": {
-  "lat": 25.08158000210696,
-  "lon": 50.995017645703406
+  "lat": 25.081620209667044,
+  "lon": 50.99499567280501
  },
  "days": [
-  {
-   "date": "2026-12-22",
-   "sunset": "16:50",
-   "score": 3,
-   "label": "Clean",
-   "reason": "",
-   "inputs": {
-    "aod": 0.2454683631658554,
-    "high": 0,
-    "mid": 0,
-    "low": 13.3,
-    "rh": 48.5,
-    "westLow": 0,
-    "westMid": 0,
-    "westHigh": 0
-   }
-  },
   {
    "date": "2026-12-23",
    "sunset": "16:50",
@@ -32,11 +15,11 @@
    "label": "Pale",
    "reason": "Hazy: the sun fades before it reaches the horizon",
    "inputs": {
-    "aod": 0.4095132350921631,
+    "aod": 0.443121075630188,
     "high": 0,
     "mid": 0,
-    "low": 3.9,
-    "rh": 46.6,
+    "low": 6.2,
+    "rh": 50,
     "westLow": 0,
     "westMid": 0,
     "westHigh": 0
@@ -49,11 +32,11 @@
    "label": "Pale",
    "reason": "Hazy: the sun fades before it reaches the horizon",
    "inputs": {
-    "aod": 0.3865595757961273,
+    "aod": 0.35995444655418396,
     "high": 0,
     "mid": 0,
-    "low": 43.7,
-    "rh": 45.8,
+    "low": 28.1,
+    "rh": 47.9,
     "westLow": 0,
     "westMid": 0,
     "westHigh": 0
@@ -62,35 +45,52 @@
   {
    "date": "2026-12-25",
    "sunset": "16:51",
-   "score": 3,
-   "label": "Clean",
-   "reason": "Clean air",
+   "score": 3.5,
+   "label": "Colourful",
+   "reason": "Clean air, some clouds to catch the colour",
    "inputs": {
-    "aod": 0.09332026541233063,
+    "aod": 0.10034215450286865,
     "high": 0,
-    "mid": 5.5,
-    "low": 25,
-    "rh": 45.7,
-    "westLow": 28.9,
-    "westMid": 25,
+    "mid": 10.2,
+    "low": 3.1,
+    "rh": 46.7,
+    "westLow": 7.8,
+    "westMid": 7.8,
     "westHigh": 0
    }
   },
   {
    "date": "2026-12-26",
    "sunset": "16:52",
-   "score": 3,
-   "label": "Clean",
-   "reason": "Some clouds to catch the colour",
+   "score": 4.5,
+   "label": "Fiery",
+   "reason": "Clean air, mid/high clouds to catch the colour",
+   "inputs": {
+    "aod": 0.0672004222869873,
+    "high": 42.2,
+    "mid": 0.8,
+    "low": 0,
+    "rh": 28.2,
+    "westLow": 9.4,
+    "westMid": 3.1,
+    "westHigh": 73.4
+   }
+  },
+  {
+   "date": "2026-12-27",
+   "sunset": "16:52",
+   "score": 1,
+   "label": "Dull",
+   "reason": "Some low cloud toward the sun, no haze forecast yet for this evening, overcast",
    "inputs": {
     "aod": null,
-    "high": 10.9,
+    "high": 92.2,
     "mid": 0,
-    "low": 0,
-    "rh": 31.6,
-    "westLow": 0,
-    "westMid": 6.2,
-    "westHigh": 5.5
+    "low": 21.1,
+    "rh": 41.9,
+    "westLow": 33.6,
+    "westMid": 0.8,
+    "westHigh": 89.8
    }
   }
  ]

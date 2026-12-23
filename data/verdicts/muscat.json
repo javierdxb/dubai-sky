@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T02:45:30.179Z",
+ "generated_at": "2026-12-23T02:43:25.743Z",
  "city": "muscat",
  "name": "Muscat (Qurum)",
  "status": "beta",
@@ -7,26 +7,12 @@
  "window": "10:00-16:00",
  "days": [
   {
-   "date": "2026-12-22",
-   "verdict": "Clear blue",
-   "level": 0,
-   "reason": "Very little haze",
-   "cloudy": false,
-   "aod": 0.086,
-   "morning": {
-    "verdict": "Clear blue",
-    "level": 0,
-    "clearsBy": null,
-    "trend": "same"
-   }
-  },
-  {
    "date": "2026-12-23",
    "verdict": "Clear blue",
    "level": 0,
    "reason": "Very little haze",
    "cloudy": false,
-   "aod": 0.071,
+   "aod": 0.097,
    "morning": {
     "verdict": "Clear blue",
     "level": 0,
@@ -40,7 +26,7 @@
    "level": 0,
    "reason": "Very little haze",
    "cloudy": false,
-   "aod": 0.087,
+   "aod": 0.095,
    "morning": {
     "verdict": "Clear blue",
     "level": 0,
@@ -54,7 +40,7 @@
    "level": 0,
    "reason": "Very little haze",
    "cloudy": false,
-   "aod": 0.107,
+   "aod": 0.114,
    "morning": {
     "verdict": "Clear blue",
     "level": 0,
@@ -68,7 +54,21 @@
    "level": 0,
    "reason": "Very little haze",
    "cloudy": false,
-   "aod": 0.061,
+   "aod": 0.08,
+   "morning": {
+    "verdict": "Clear blue",
+    "level": 0,
+    "clearsBy": null,
+    "trend": "same"
+   }
+  },
+  {
+   "date": "2026-12-27",
+   "verdict": "Clear blue",
+   "level": 0,
+   "reason": "Very little haze",
+   "cloudy": false,
+   "aod": 0.096,
    "morning": {
     "verdict": "Clear blue",
     "level": 0,

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T02:45:30.179Z",
+ "generated_at": "2026-12-23T02:43:25.743Z",
  "city": "abu-dhabi",
  "name": "Abu Dhabi (Corniche)",
  "status": "beta",
@@ -7,59 +7,45 @@
  "window": "10:00-16:00",
  "days": [
   {
-   "date": "2026-12-22",
-   "verdict": "Clear blue",
-   "level": 0,
-   "reason": "Very little haze",
-   "cloudy": false,
-   "aod": 0.099,
-   "morning": {
-    "verdict": "Clear blue",
-    "level": 0,
-    "clearsBy": null,
-    "trend": "same"
-   }
-  },
-  {
    "date": "2026-12-23",
-   "verdict": "Clear blue",
-   "level": 0,
-   "reason": "Very little haze",
+   "verdict": "Blue",
+   "level": 1,
+   "reason": "Light haze",
    "cloudy": false,
-   "aod": 0.117,
+   "aod": 0.141,
    "morning": {
     "verdict": "Clear blue",
     "level": 0,
     "clearsBy": null,
-    "trend": "same"
+    "trend": "clearer"
    }
   },
   {
    "date": "2026-12-24",
-   "verdict": "Clear blue",
-   "level": 0,
-   "reason": "Rain has washed the air",
+   "verdict": "Milky",
+   "level": 2,
+   "reason": "Moderate haze",
    "cloudy": false,
-   "aod": 0.174,
+   "aod": 0.311,
    "morning": {
-    "verdict": "Milky",
-    "level": 2,
-    "clearsBy": 11,
+    "verdict": "Gray",
+    "level": 3,
+    "clearsBy": 9,
     "trend": "hazier"
    }
   },
   {
    "date": "2026-12-25",
-   "verdict": "Clear blue",
-   "level": 0,
-   "reason": "Very little haze",
+   "verdict": "Blue",
+   "level": 1,
+   "reason": "Light haze",
    "cloudy": false,
-   "aod": 0.114,
+   "aod": 0.124,
    "morning": {
     "verdict": "Clear blue",
     "level": 0,
     "clearsBy": null,
-    "trend": "same"
+    "trend": "clearer"
    }
   },
   {
@@ -69,6 +55,20 @@
    "reason": "Very little haze",
    "cloudy": false,
    "aod": 0.11,
+   "morning": {
+    "verdict": "Clear blue",
+    "level": 0,
+    "clearsBy": null,
+    "trend": "same"
+   }
+  },
+  {
+   "date": "2026-12-27",
+   "verdict": "Clear blue",
+   "level": 0,
+   "reason": "Very little haze",
+   "cloudy": false,
+   "aod": 0.083,
    "morning": {
     "verdict": "Clear blue",
     "level": 0,
