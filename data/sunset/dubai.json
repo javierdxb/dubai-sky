@@ -1,30 +1,13 @@
 {
- "generated_at": "2026-12-23T02:43:26.500Z",
+ "generated_at": "2026-12-24T02:48:09.553Z",
  "city": "dubai",
  "name": "Central Dubai (DIFC)",
  "version": "v0",
  "west_point": {
-  "lat": 24.971838795085368,
-  "lon": 54.745358344616925
+  "lat": 24.971953004738786,
+  "lon": 54.74529608357987
  },
  "days": [
-  {
-   "date": "2026-12-23",
-   "sunset": "17:35",
-   "score": 3,
-   "label": "Clean",
-   "reason": "Clean air",
-   "inputs": {
-    "aod": 0.0727052092552185,
-    "high": 0,
-    "mid": 2.3,
-    "low": 6.2,
-    "rh": 43,
-    "westLow": 14.1,
-    "westMid": 31.2,
-    "westHigh": 0
-   }
-  },
   {
    "date": "2026-12-24",
    "sunset": "17:36",
@@ -32,13 +15,13 @@
    "label": "Clean",
    "reason": "Clean air",
    "inputs": {
-    "aod": 0.12686994671821594,
+    "aod": 0.12163751572370529,
     "high": 0,
     "mid": 0,
     "low": 0,
-    "rh": 34.3,
+    "rh": 45.5,
     "westLow": 0,
-    "westMid": 3.9,
+    "westMid": 2.3,
     "westHigh": 0
    }
   },
@@ -49,11 +32,11 @@
    "label": "Clean",
    "reason": "Clean air",
    "inputs": {
-    "aod": 0.11848729848861694,
+    "aod": 0.1344555914402008,
     "high": 0,
     "mid": 0,
     "low": 0,
-    "rh": 45.8,
+    "rh": 45.4,
     "westLow": 0,
     "westMid": 0,
     "westHigh": 0
@@ -66,31 +49,48 @@
    "label": "Clean",
    "reason": "Clean air",
    "inputs": {
-    "aod": 0.15284818410873413,
+    "aod": 0.1612141877412796,
     "high": 0,
     "mid": 0,
     "low": 0,
-    "rh": 37.2,
+    "rh": 40.7,
+    "westLow": 0,
+    "westMid": 0,
+    "westHigh": 1.6
+   }
+  },
+  {
+   "date": "2026-12-27",
+   "sunset": "17:37",
+   "score": 3,
+   "label": "Clean",
+   "reason": "Clean air",
+   "inputs": {
+    "aod": 0.18743814527988434,
+    "high": 0,
+    "mid": 0,
+    "low": 0.8,
+    "rh": 39.3,
     "westLow": 0,
     "westMid": 0,
     "westHigh": 0
    }
   },
   {
-   "date": "2026-12-27",
-   "sunset": "17:37",
-   "score": 4,
-   "label": "Colourful",
-   "reason": "No haze forecast yet for this evening, mid/high clouds to catch the colour",
+   "date": "2026-12-28",
+   "sunset": "17:38",
+   "score": 3,
+   "label": "Clean",
+   "reason": "No haze forecast yet for this evening, some clouds to catch the colour",
    "inputs": {
     "aod": null,
-    "high": 25.8,
+    "high": 81.2,
     "mid": 0,
     "low": 0,
-    "rh": 33.9,
+    "rh": 51.3,
     "westLow": 0,
     "westMid": 0,
-    "westHigh": 36.7
+    "westHigh": 97.7
    }
   }
  ]

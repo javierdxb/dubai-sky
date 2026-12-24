@@ -1,30 +1,13 @@
 {
- "generated_at": "2026-12-23T02:43:27.074Z",
+ "generated_at": "2026-12-24T02:48:10.158Z",
  "city": "abu-dhabi",
  "name": "Abu Dhabi (Corniche)",
  "version": "v0",
  "west_point": {
-  "lat": 24.23328229308048,
-  "lon": 53.83774860885794
+  "lat": 24.23339601861077,
+  "lon": 53.837687447865406
  },
  "days": [
-  {
-   "date": "2026-12-23",
-   "sunset": "17:41",
-   "score": 4.5,
-   "label": "Fiery",
-   "reason": "Clean air, mid/high clouds to catch the colour",
-   "inputs": {
-    "aod": 0.18319004774093628,
-    "high": 0,
-    "mid": 28.9,
-    "low": 7.8,
-    "rh": 62,
-    "westLow": 15.6,
-    "westMid": 7,
-    "westHigh": 0
-   }
-  },
   {
    "date": "2026-12-24",
    "sunset": "17:41",
@@ -32,13 +15,13 @@
    "label": "Clean",
    "reason": "Light haze softens the colours",
    "inputs": {
-    "aod": 0.3119610846042633,
+    "aod": 0.32154908776283264,
     "high": 0,
-    "mid": 1.6,
+    "mid": 2.3,
     "low": 0,
-    "rh": 50.2,
-    "westLow": 3.9,
-    "westMid": 11.7,
+    "rh": 66.8,
+    "westLow": 4.7,
+    "westMid": 5.5,
     "westHigh": 0
    }
   },
@@ -49,11 +32,11 @@
    "label": "Clean",
    "reason": "Clean air",
    "inputs": {
-    "aod": 0.15858089923858643,
+    "aod": 0.1674201786518097,
     "high": 0,
     "mid": 0,
     "low": 0,
-    "rh": 55.5,
+    "rh": 58.8,
     "westLow": 0,
     "westMid": 0,
     "westHigh": 0
@@ -62,35 +45,52 @@
   {
    "date": "2026-12-26",
    "sunset": "17:42",
-   "score": 3,
-   "label": "Clean",
-   "reason": "Clean air",
+   "score": 4.5,
+   "label": "Fiery",
+   "reason": "Clean air, mid/high clouds to catch the colour",
    "inputs": {
-    "aod": 0.17566770315170288,
-    "high": 0,
+    "aod": 0.1669844537973404,
+    "high": 29.7,
     "mid": 0,
     "low": 0,
-    "rh": 41.6,
+    "rh": 47.1,
     "westLow": 0,
     "westMid": 0,
-    "westHigh": 0.8
+    "westHigh": 20.3
    }
   },
   {
    "date": "2026-12-27",
    "sunset": "17:43",
-   "score": 2.5,
-   "label": "Clean",
-   "reason": "No haze forecast yet for this evening",
+   "score": 4.5,
+   "label": "Fiery",
+   "reason": "Clean air, mid/high clouds to catch the colour",
    "inputs": {
-    "aod": null,
-    "high": 1.6,
+    "aod": 0.11820866167545319,
+    "high": 20.3,
     "mid": 0,
     "low": 0,
-    "rh": 51.5,
+    "rh": 51.4,
     "westLow": 0,
     "westMid": 0,
-    "westHigh": 46.1
+    "westHigh": 27.3
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "sunset": "17:43",
+   "score": 1.5,
+   "label": "Dull",
+   "reason": "No haze forecast yet for this evening, overcast",
+   "inputs": {
+    "aod": null,
+    "high": 88.3,
+    "mid": 0,
+    "low": 0,
+    "rh": 49.6,
+    "westLow": 0,
+    "westMid": 0,
+    "westHigh": 94.5
    }
   }
  ]
