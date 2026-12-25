@@ -1,30 +1,13 @@
 {
- "generated_at": "2026-12-24T02:48:11.364Z",
+ "generated_at": "2026-12-25T02:43:37.912Z",
  "city": "muscat",
  "name": "Muscat (Qurum)",
  "version": "v0",
  "west_point": {
-  "lat": 23.375001027899852,
-  "lon": 57.950366587133466
+  "lat": 23.37518703701798,
+  "lon": 57.95026813673968
  },
  "days": [
-  {
-   "date": "2026-12-24",
-   "sunset": "17:26",
-   "score": 3,
-   "label": "Clean",
-   "reason": "Clean air",
-   "inputs": {
-    "aod": 0.10416402667760849,
-    "high": 0,
-    "mid": 0.8,
-    "low": 0,
-    "rh": 39.5,
-    "westLow": 18.7,
-    "westMid": 3.9,
-    "westHigh": 0
-   }
-  },
   {
    "date": "2026-12-25",
    "sunset": "17:27",
@@ -32,13 +15,13 @@
    "label": "Clean",
    "reason": "Clean air",
    "inputs": {
-    "aod": 0.11403217911720276,
+    "aod": 0.12055867910385132,
     "high": 0,
     "mid": 0,
     "low": 0,
-    "rh": 41.3,
-    "westLow": 1.6,
-    "westMid": 1.6,
+    "rh": 41.9,
+    "westLow": 2.3,
+    "westMid": 2.3,
     "westHigh": 0
    }
   },
@@ -49,11 +32,11 @@
    "label": "Clean",
    "reason": "Clean air",
    "inputs": {
-    "aod": 0.09064491093158722,
+    "aod": 0.09703284502029419,
     "high": 0,
     "mid": 0,
     "low": 0,
-    "rh": 34.3,
+    "rh": 33.9,
     "westLow": 0,
     "westMid": 0,
     "westHigh": 0
@@ -62,35 +45,52 @@
   {
    "date": "2026-12-27",
    "sunset": "17:28",
-   "score": 3,
-   "label": "Clean",
-   "reason": "Clean air",
+   "score": 4.5,
+   "label": "Fiery",
+   "reason": "Clean air, mid/high clouds to catch the colour",
    "inputs": {
-    "aod": 0.09110911190509796,
-    "high": 0,
+    "aod": 0.0961485281586647,
+    "high": 37.5,
     "mid": 0,
     "low": 0,
-    "rh": 35.5,
+    "rh": 35.4,
     "westLow": 0,
     "westMid": 0,
-    "westHigh": 0
+    "westHigh": 60.2
    }
   },
   {
    "date": "2026-12-28",
    "sunset": "17:29",
-   "score": 4,
-   "label": "Colourful",
-   "reason": "No haze forecast yet for this evening, mid/high clouds to catch the colour",
+   "score": 3,
+   "label": "Clean",
+   "reason": "Clean air",
    "inputs": {
-    "aod": null,
-    "high": 61.7,
+    "aod": 0.14831703901290894,
+    "high": 2.3,
     "mid": 0,
     "low": 0,
-    "rh": 31.4,
+    "rh": 38.3,
     "westLow": 0,
     "westMid": 0,
-    "westHigh": 77.3
+    "westHigh": 3.9
+   }
+  },
+  {
+   "date": "2026-12-29",
+   "sunset": "17:29",
+   "score": 1.5,
+   "label": "Dull",
+   "reason": "No haze forecast yet for this evening, overcast",
+   "inputs": {
+    "aod": null,
+    "high": 89.8,
+    "mid": 0,
+    "low": 0,
+    "rh": 46.4,
+    "westLow": 0,
+    "westMid": 0,
+    "westHigh": 94.5
    }
   }
  ]

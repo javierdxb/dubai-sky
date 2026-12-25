@@ -1,30 +1,13 @@
 {
- "generated_at": "2026-12-24T02:48:09.553Z",
+ "generated_at": "2026-12-25T02:43:36.218Z",
  "city": "dubai",
  "name": "Central Dubai (DIFC)",
  "version": "v0",
  "west_point": {
-  "lat": 24.971953004738786,
-  "lon": 54.74529608357987
+  "lat": 24.972142020589274,
+  "lon": 54.74519312317853
  },
  "days": [
-  {
-   "date": "2026-12-24",
-   "sunset": "17:36",
-   "score": 3,
-   "label": "Clean",
-   "reason": "Clean air",
-   "inputs": {
-    "aod": 0.12163751572370529,
-    "high": 0,
-    "mid": 0,
-    "low": 0,
-    "rh": 45.5,
-    "westLow": 0,
-    "westMid": 2.3,
-    "westHigh": 0
-   }
-  },
   {
    "date": "2026-12-25",
    "sunset": "17:36",
@@ -32,11 +15,11 @@
    "label": "Clean",
    "reason": "Clean air",
    "inputs": {
-    "aod": 0.1344555914402008,
+    "aod": 0.182470440864563,
     "high": 0,
     "mid": 0,
     "low": 0,
-    "rh": 45.4,
+    "rh": 43,
     "westLow": 0,
     "westMid": 0,
     "westHigh": 0
@@ -49,48 +32,65 @@
    "label": "Clean",
    "reason": "Clean air",
    "inputs": {
-    "aod": 0.1612141877412796,
-    "high": 0,
+    "aod": 0.1738167405128479,
+    "high": 1.6,
     "mid": 0,
     "low": 0,
-    "rh": 40.7,
+    "rh": 30.2,
     "westLow": 0,
     "westMid": 0,
-    "westHigh": 1.6
+    "westHigh": 28.1
    }
   },
   {
    "date": "2026-12-27",
    "sunset": "17:37",
-   "score": 3,
-   "label": "Clean",
-   "reason": "Clean air",
+   "score": 2,
+   "label": "Pale",
+   "reason": "Clean air, overcast",
    "inputs": {
-    "aod": 0.18743814527988434,
-    "high": 0,
+    "aod": 0.19261041283607483,
+    "high": 89.8,
     "mid": 0,
-    "low": 0.8,
-    "rh": 39.3,
+    "low": 0,
+    "rh": 45.6,
     "westLow": 0,
     "westMid": 0,
-    "westHigh": 0
+    "westHigh": 96.9
    }
   },
   {
    "date": "2026-12-28",
    "sunset": "17:38",
-   "score": 3,
-   "label": "Clean",
-   "reason": "No haze forecast yet for this evening, some clouds to catch the colour",
+   "score": 2,
+   "label": "Pale",
+   "reason": "Light haze softens the colours, overcast",
    "inputs": {
-    "aod": null,
-    "high": 81.2,
+    "aod": 0.22018098831176758,
+    "high": 100,
     "mid": 0,
     "low": 0,
-    "rh": 51.3,
+    "rh": 52.3,
     "westLow": 0,
     "westMid": 0,
-    "westHigh": 97.7
+    "westHigh": 99.2
+   }
+  },
+  {
+   "date": "2026-12-29",
+   "sunset": "17:39",
+   "score": 1.5,
+   "label": "Dull",
+   "reason": "No haze forecast yet for this evening, overcast",
+   "inputs": {
+    "aod": null,
+    "high": 90.6,
+    "mid": 0,
+    "low": 0,
+    "rh": 58,
+    "westLow": 0,
+    "westMid": 0,
+    "westHigh": 87.5
    }
   }
  ]
