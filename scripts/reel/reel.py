@@ -97,7 +97,7 @@ def draw(cr, t, data):
     size = fit(cr, word, 210, W - 2 * x0)
     pa = span(t, 2.0, 2.45) * out
     text(cr, word, x0, 540, size, ink, pa, face="Inter Display", bold=True, scale=0.9 + 0.1 * pa if out == 1 else 1.0)
-    text(cr, today["reason"], x0, 622, 56, ink, span(t, 2.5, 3.0) * out)
+    text(cr, today["reason"] + (", some clouds" if today.get("cloudy") else ""), x0, 622, 56, ink, span(t, 2.5, 3.0) * out)
     m = today.get("morning") or {}
     if m.get("verdict") and m["verdict"] != word:
         line = "Morning: " + m["verdict"].lower() + (", clears by " + m["clearsBy"] if m.get("clearsBy") else "")
@@ -114,7 +114,8 @@ def draw(cr, t, data):
             text(cr, day_label(d["date"], "%a"), x0 + 10, ry, 42, NAVY, ra, bold=True)
             cr.set_source_rgba(*rgb(SQUARE[d["level"]], ra)); rrect(cr, x0 + 130, ry - 34, 42, 42, 11); cr.fill()
             text(cr, d["verdict"], x0 + 194, ry, 42, NAVY, ra, bold=True)
-            text(cr, d["reason"], x0 + 530, ry, 36, (0x4A, 0x5A, 0x70), ra)
+            clouds = ", clouds" if d.get("cloudy") else ""
+            text(cr, d["reason"] + clouds, x0 + 530, ry, 36, (0x4A, 0x5A, 0x70), ra)
 
     # end card
     e = span(t, 8.3, 8.9)
