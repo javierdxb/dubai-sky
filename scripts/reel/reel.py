@@ -156,7 +156,12 @@ def main():
     frame(6.5); surf.write_to_png(os.path.join(outdir, city + "-cover.png"))
     final = os.path.join(outdir, city + "-today.mp4"); tmp = final[:-4] + ".part.mp4"
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                           "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p", "-movflags", "+faststart", tmp], stdin=subprocess.PIPE)
+                           # Instagram can stall on a video with no audio track, so add a silent one
+                           "-f", "lavfi", "-t", str(SECS), "-i", "anullsrc=r=48000:cl=stereo",
+                           "-map", "0:v", "-map", "1:a", "-vf", "scale=out_color_matrix=bt709:out_range=tv",
+                           "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p",
+                           "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
+                           "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", tmp], stdin=subprocess.PIPE)
     for i in range(int(SECS * FPS)):
         frame(i / FPS); ff.stdin.write(bytes(surf.get_data()))
     ff.stdin.close()
