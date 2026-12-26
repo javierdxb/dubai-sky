@@ -68,19 +68,34 @@ def fit(cr, s, size, maxw, face="Inter Display", bold=True):
 def day_label(iso, fmt):
     return datetime.date.fromisoformat(iso).strftime(fmt).replace(" 0", " ")
 
+def hook_lines(data):
+    """The opening line. It must be true to the forecast and readable on the very first frame."""
+    today = data["days"][0]; nxt = data["days"][1:5]
+    name = lambda d: day_label(d["date"], "%A")
+    if today["level"] <= 1:
+        worse = [d for d in nxt if d["level"] >= 2]
+        if worse: return ["See the view", "today, not", name(worse[0]) + "."]
+        return ["Is Dubai's sky", "blue today?"]
+    better = [d for d in nxt if d["level"] <= 1]
+    if better: return ["Don't book", "the view today.", "Try " + name(better[0]) + "."]
+    return ["Where did", "the skyline go?"]
+
+def hhmm(v):
+    return v if isinstance(v, str) and ":" in v else f"{int(v):02d}:00"
+
 def draw(cr, t, data):
     today = data["days"][0]; nxt = data["days"][1:5]
     lv = LEVELS[today["level"]]
-    c = span(t, 1.0, 2.2)                      # colour change from neutral to today's sky
+    c = span(t, 1.7, 2.6)                      # colour change from neutral to today's sky
     sky = mix(NEUTRAL, lv["sky"], c); band = mix(NEUTRAL_BAND, lv["band"], c)
     ink = lv["ink"] if c > 0.5 else (255, 255, 255)
     cr.set_source_rgba(*rgb(sky)); cr.paint()
     # sun rises behind the band
     if lv["sun"] > 0:
-        sy = (1 - span(t, 1.3, 2.6)) * 300
-        cr.set_source_rgba(*rgb(SUN, lv["sun"] * span(t, 1.3, 1.8)))
+        sy = (1 - span(t, 1.8, 3.0)) * 300
+        cr.set_source_rgba(*rgb(SUN, lv["sun"] * span(t, 1.8, 2.3)))
         cr.arc(80 * S, Y(57) + sy, 11 * S, 0, 2 * math.pi); cr.fill()
-    rise = (1 - span(t, 0.0, 0.9)) * 520
+    rise = (1 - span(t, -0.5, 0.7)) * 200   # already standing on frame 1
     cr.set_source_rgba(*rgb(band)); cr.rectangle(0, Y(64) + rise, W, H); cr.fill()
     cr.set_source_rgba(*rgb(NAVY)); path(cr, BASE, rise); cr.fill(); path(cr, SPIRE, rise); cr.fill()
     if lv["veil"] > 0:                          # the haze laid over the towers
@@ -90,18 +105,23 @@ def draw(cr, t, data):
 
     out = 1 - span(t, 7.9, 8.4)                # forecast leaves, end card comes
     x0 = 90
-    a = span(t, 0.3, 0.9) * out
+    h = 1 - span(t, 1.75, 2.05)
+    if h > 0:
+        lines = hook_lines(data); hs = min(fit(cr, l, 138, 830) for l in lines)
+        for i, l in enumerate(lines):
+            text(cr, l, x0, 400 + i * hs * 1.12, hs, (255, 255, 255), h, face="Inter Display", bold=True)
+    a = span(t, 2.0, 2.4) * out
     text(cr, "DUBAI SKY TODAY", x0, 300, 40, ink, a, bold=True)
     text(cr, day_label(today["date"], "%a %d %b") + " · 10:00–16:00", x0, 356, 40, ink, a * 0.85)
     word = today["verdict"]
     size = fit(cr, word, 210, W - 2 * x0)
-    pa = span(t, 2.0, 2.45) * out
-    text(cr, word, x0, 540, size, ink, pa, face="Inter Display", bold=True, scale=0.9 + 0.1 * pa if out == 1 else 1.0)
-    text(cr, today["reason"] + (", some clouds" if today.get("cloudy") else ""), x0, 622, 56, ink, span(t, 2.5, 3.0) * out)
+    pa = span(t, 2.1, 2.5) * out
+    text(cr, word, x0, 558, size, ink, pa, face="Inter Display", bold=True, scale=0.9 + 0.1 * pa if out == 1 else 1.0)
+    text(cr, today["reason"] + (", some clouds" if today.get("cloudy") else ""), x0, 636, 56, ink, span(t, 2.5, 3.0) * out)
     m = today.get("morning") or {}
     if m.get("verdict") and m["verdict"] != word:
-        line = "Morning: " + m["verdict"].lower() + (", clears by " + m["clearsBy"] if m.get("clearsBy") else "")
-        text(cr, line, x0, 686, 40, ink, span(t, 3.0, 3.5) * out * 0.9)
+        line = "Morning: " + m["verdict"].lower() + (", clears by " + hhmm(m["clearsBy"]) if m.get("clearsBy") else "")
+        text(cr, line, x0, 696, 40, ink, span(t, 3.0, 3.5) * out * 0.9)
 
     # next days panel
     p = span(t, 4.6, 5.3) * out
@@ -115,7 +135,7 @@ def draw(cr, t, data):
             cr.set_source_rgba(*rgb(SQUARE[d["level"]], ra)); rrect(cr, x0 + 130, ry - 34, 42, 42, 11); cr.fill()
             text(cr, d["verdict"], x0 + 194, ry, 42, NAVY, ra, bold=True)
             clouds = ", clouds" if d.get("cloudy") else ""
-            text(cr, d["reason"] + clouds, x0 + 530, ry, 36, (0x4A, 0x5A, 0x70), ra)
+            text(cr, d["reason"] + clouds, x0 + 440, ry, 36, (0x4A, 0x5A, 0x70), ra)
 
     # end card
     e = span(t, 8.3, 8.9)
@@ -150,7 +170,7 @@ def main():
     def frame(t):
         cr = cairo.Context(surf); cr.set_antialias(cairo.ANTIALIAS_BEST); draw(cr, t, data); surf.flush()
     if "--stills" in sys.argv:
-        for t in (0.6, 2.2, 3.6, 6.5, 9.5):
+        for t in (0.0, 1.5, 2.3, 3.6, 6.5, 9.5):
             frame(t); surf.write_to_png(os.path.join(outdir, f"still-{t:.1f}.png"))
         return
     frame(6.5); surf.write_to_png(os.path.join(outdir, city + "-cover.png"))
