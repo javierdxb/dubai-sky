@@ -54,3 +54,8 @@ run_at_utc,run_date,target_date,lead_days,source,rules,verdict,level,reason,clou
 2026-12-25T02:43:35.506Z,2026-12-25,2026-12-27,2,forecast-alt,v1,Clear blue,0,Very little haze,true,0.099,,14.2,21.7,43,61,14.3,0,0.009,0
 2026-12-25T02:43:35.506Z,2026-12-25,2026-12-28,3,forecast-alt,v1,Blue,1,Light haze,false,0.19,,29.2,68.6,50,19,4.7,0,0.043,0
 2026-12-25T02:43:35.506Z,2026-12-25,2026-12-29,4,forecast-alt,v1,Milky,2,Humid air thickens the haze,true,0.181,,31.6,54.7,77,99,6.5,0,0.031,1
+2026-12-26T02:39:40.105Z,2026-12-26,2026-12-26,0,forecast-alt,v1,Blue,1,Light haze,false,0.141,,21.9,59,32,12,18.9,0,0.041,0
+2026-12-26T02:39:40.105Z,2026-12-26,2026-12-27,1,forecast-alt,v1,Blue,1,Light haze,false,0.13,,19.4,38.3,38,17,14.7,0,0.031,0
+2026-12-26T02:39:40.105Z,2026-12-26,2026-12-28,2,forecast-alt,v1,Blue,1,Light haze,false,0.191,,30.8,69.7,45,34,8.7,0,0.046,0
+2026-12-26T02:39:40.105Z,2026-12-26,2026-12-29,3,forecast-alt,v1,Milky,2,Moderate haze,true,0.21,,35.6,72,57,95,6.8,0,0.054,0
+2026-12-26T02:39:40.105Z,2026-12-26,2026-12-30,4,forecast-alt,v1,Milky,2,Moderate haze,true,0.212,,30,56.6,56,100,6.5,0,0.059,0
