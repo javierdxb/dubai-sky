@@ -15,7 +15,7 @@ LINES = [("s1a", "You paid four hundred dirhams..."), ("s1b", "for this?"),
          ("s3a", "But Dusty has one weakness."), ("s3b", "We see him coming."),
          ("s4a", "Same ticket."), ("s4b", "Different day."),
          ("s5", "Send this to whoever's flying in for New Year.")]
-GAP = {"s1a": .02, "s1b": .4, "s2a": .22, "s2b": .15, "s2c": .05, "s2d": .4, "s3a": .22, "s3b": .55, "s4a": .15, "s4b": .6, "s5": 1.3}
+GAP = {"s1a": .02, "s1b": .4, "s2a": .22, "s2b": .15, "s2c": .05, "s2d": .4, "s3a": .22, "s3b": .55, "s4a": .3, "s4b": .6, "s5": 1.3}
 
 def voices():
     clips = {}
@@ -36,6 +36,7 @@ CLIPS, AT, TOTAL = voices()
 def st(k): return AT[k][0]
 def en(k): return AT[k][1]
 C1, C2, C3, C4 = [st(k) - .12 for k in ("s2a", "s3a", "s4a", "s5")]    # scene changes
+C3B = st("s4b") - .12                                                # hazy to clear, inside "Same ticket / Different day"
 
 def pop(t, a, d=.35):
     x = clamp((t - a) / d)
@@ -104,16 +105,16 @@ def city(cr, color, dy=0, spire=True, alpha=1):
     if spire: path(cr, SPIRE, dy); cr.fill()
 
 def lookout(cr, blue):
-    """What you see from the deck: rooftops far below, the sea behind them."""
+    """The view from the deck: the same skyline as Dusty's entrance, hazy or clear."""
     top, low = (BLUE, BLUE_LOW) if blue else (GRAY_SKY, GRAY_LOW)
     sky(cr, top, low)
     if blue:
-        cr.arc(850, 560, 95, 0, 6.29); cr.set_source_rgba(*rgb(SUN)); cr.fill()
-        cr.rectangle(0, 1080, W, 300); cr.set_source_rgba(*rgb((0x2F, 0x86, 0xC9))); cr.fill()
-    cr.save(); cr.translate(-60, 225); cr.scale(1.12, .62)
-    city(cr, NAVY if blue else (0x8B, 0x93, 0x9B), 0, spire=False); cr.restore(); cr.rectangle(0, 1520, W, 400); cr.set_source_rgba(*rgb(NAVY if blue else (0x8B, 0x93, 0x9B))); cr.fill()
+        cr.arc(850, 640, 95, 0, 6.29); cr.set_source_rgba(*rgb(SUN)); cr.fill()
+        cr.rectangle(0, 1240, W, 300); cr.set_source_rgba(*rgb((0x2F, 0x86, 0xC9))); cr.fill()
+    city(cr, NAVY if blue else (0x55, 0x62, 0x70), -400)
+    cr.rectangle(0, 1500, W, 800); cr.fill()
     if not blue:
-        g = cairo.LinearGradient(0, 900, 0, 1500); g.add_color_stop_rgba(0, *rgb(GRAY_LOW, 0)); g.add_color_stop_rgba(.5, *rgb(GRAY_LOW, .75)); g.add_color_stop_rgba(1, *rgb(GRAY_LOW, .5)); cr.set_source(g); cr.paint()
+        g = cairo.LinearGradient(0, 850, 0, 1500); g.add_color_stop_rgba(0, *rgb(BODY, 0)); g.add_color_stop_rgba(1, *rgb(BODY, .55)); cr.set_source(g); cr.rectangle(0, 850, W, 1450); cr.fill()
 
 def photo(cr, x, y, w, h, blue):
     cr.save(); rrect(cr, x, y, w, h, w * .06); cr.clip(); cr.translate(x, y); cr.scale(w / W, w / W); cr.translate(0, -(1050 - h * W / w / 2)); lookout(cr, blue); cr.restore()
@@ -217,12 +218,15 @@ def s3(cr, t):
         text(cr, d, px + 168, ry + 90, 46, ink, q); text(cr, v, px + 325, ry + 90, 50, ink, q, bold=True); cr.restore()
 
 def s4(cr, t):
-    lookout(cr, True); cr.save(); z = 1.02 + .02 * (t - C3); cr.translate(W / 2, 1000); cr.scale(z, z); cr.translate(-W / 2, -1000)
-    dusty(cr, 905, 1395, 92, t, 0, look=(-.7, .8), arms=False); frame_window(cr); tourist(cr, t, True); cr.restore()
-    if t < st("s4b") - .05: big(cr, ["Same ticket."], 400, 160, t, st("s4a") - .03)
+    blue = t >= C3B                                                   # same shot, first with Dusty in charge, then without him
+    lookout(cr, blue); cr.save(); z = 1.02 + .02 * (t - C3); cr.translate(W / 2, 1000); cr.scale(z, z); cr.translate(-W / 2, -1000)
+    if blue: dusty(cr, 905, 1395, 92, t, 0, look=(-.7, .8), arms=False)
+    else: dusty(cr, 895, 1385, 122, t, 1, look=(-.7, -.5), arms=False)
+    frame_window(cr); tourist(cr, t, blue, droop=0); cr.restore()
+    if not blue: big(cr, ["Same ticket."], 400, 160, t, st("s4a") - .03)
     else: big(cr, ["Different day."], 400, 160, t, st("s4b") - .05, SUN)
-    f = 1 - clamp((t - st("s4b") - .12) / .22)                         # camera flash
-    if t > st("s4b") + .1 and f > 0: cr.set_source_rgba(1, 1, 1, .85 * f); cr.paint()
+    f = 1 - clamp((t - st("s4b") - .42) / .22)                         # camera flash
+    if t > st("s4b") + .4 and f > 0: cr.set_source_rgba(1, 1, 1, .85 * f); cr.paint()
 
 def s5(cr, t):
     lv = R.LEVELS[0]; sky(cr, BLUE, BLUE_LOW); cr.arc(80 * S, Y(57), 11 * S, 0, 6.29); cr.set_source_rgba(*rgb(SUN)); cr.fill()
@@ -247,7 +251,7 @@ def wipe(cr, t, at, color, seed):
 
 def draw(cr, t):
     (s1 if t < C1 else s2 if t < C2 else s3 if t < C3 else s4 if t < C4 else s5)(cr, t)
-    wipe(cr, t, C1, BODY, 1); wipe(cr, t, C3, BLUE, 2)
+    wipe(cr, t, C1, BODY, 1); wipe(cr, t, C3, BODY, 2); wipe(cr, t, C3B, BLUE, 3)
     caption(cr, t)
 
 # ---------- sound ----------
@@ -262,7 +266,7 @@ def sound(out):
         buf[i:i + L] += g * s * np.exp(-x * (6 if kind == "pluck" else 2.6)) * np.minimum(1, x * 250)
     beat = 60 / 112
     for b in range(int(TOTAL / beat * 2)):                             # sly minor plucks, then major once the sky clears
-        at = b * beat / 2; sunny = at >= C3; root = [220, 220, 174.6, 196][int(at / (beat * 4)) % 4] if not sunny else [261.6, 349.2, 392, 261.6][int(at / (beat * 4)) % 4]
+        at = b * beat / 2; sunny = at >= C3B; root = [220, 220, 174.6, 196][int(at / (beat * 4)) % 4] if not sunny else [261.6, 349.2, 392, 261.6][int(at / (beat * 4)) % 4]
         arp = [1, 1.5, 1.2, 1.5, 2, 1.5, 1.2, 1.5] if not sunny else [1, 1.25, 1.5, 2, 1.5, 1.25, 1.5, 2]
         note(m, at, root * arp[b % 8], .5, .10);
         if b % 4 == 0: note(m, at, root / 2, .9, .16)
@@ -271,13 +275,13 @@ def sound(out):
         i = max(0, int((at - d / 2) * SR)); L = min(int(d * SR), n - i); w = rng.standard_normal(L); w = np.convolve(w, np.ones(14) / 14, "same"); fx[i:i + L] += g * w * np.sin(np.linspace(0, np.pi, L)) ** 2
     def popfx(at, f=520, g=.25):
         i = int(at * SR); L = min(int(.11 * SR), n - i); x = np.arange(L) / SR; fx[i:i + L] += g * np.sin(2 * np.pi * (f * x + 2600 * x * x)) * np.exp(-x * 34)
-    whoosh(C1); whoosh(C2, .4, .12); whoosh(C3)
+    whoosh(C1); whoosh(C2, .4, .12); whoosh(C3, .4, .14); whoosh(C3B)
     d = (en("s2c") - st("s2c")) / 3.4
     for i in range(3): popfx(st("s2c") + (.38 + i) * d, 460 + 90 * i)
     k = (en("s2d") - st("s2d")) / 6
     for i in range(5): popfx(st("s2d") + i * k, 300, .2)
     for i, f in enumerate((783.99, 1046.5)): note(fx, st("s3b") + .02 + i * .09, f, .8, .13, "bell")
-    whoosh(st("s4b") + .14, .16, .3); popfx(C4 + 1.2, 560)
+    whoosh(st("s4b") + .42, .16, .3); popfx(C4 + 1.2, 560)
     env = np.convolve(np.abs(v), np.ones(2400) / 2400, "same"); duck = 1 - .45 * np.clip(env / .08, 0, 1)
     mix_ = v + m * duck * .75 + fx * .8; f = int(.5 * SR); mix_[-f:] *= np.linspace(1, 0, f)
     sf.write(out, np.clip(mix_ / np.abs(mix_).max() * .93, -1, 1), SR)
@@ -287,10 +291,10 @@ if __name__ == "__main__":
     def frame(t): cr = cairo.Context(surf); cr.set_antialias(cairo.ANTIALIAS_GOOD); draw(cr, t); surf.flush()
     print(VOICE, "total", round(TOTAL, 2), {k: tuple(round(x, 2) for x in v) for k, v in AT.items()})
     if "--stills" in sys.argv:
-        ts = [0, st("s1b") + .45, C1 + .08, st("s2a") + .5, en("s2c") - .1, en("s2d") - .2, st("s3a") + 1, st("s3b") + .6, st("s4a") + .4, st("s4b") + .5, C4 + 2.2]
+        ts = [0, st("s1b") + .45, C1 + .08, st("s2a") + .5, en("s2c") - .1, en("s2d") - .2, st("s3a") + 1, st("s3b") + .6, st("s4a") + .4, C3B, st("s4b") + .33, st("s4b") + .85, C4 + 2.2]
         os.makedirs("st", exist_ok=True)
         for i, t in enumerate(ts): frame(t); surf.write_to_png(f"st/{i:02d}.png")
-        subprocess.run("ffmpeg -v error -y -i st/%02d.png -vf scale=360:-1,tile=6x2 -frames:v 1 sheet.png", shell=True, check=True); sys.exit()
+        subprocess.run("ffmpeg -v error -y -i st/%02d.png -vf scale=360:-1,tile=7x2 -frames:v 1 sheet.png", shell=True, check=True); sys.exit()
     sound("mix.wav"); tmp, final = f"{VOICE}.part.mp4", f"ep1-{VOICE}.mp4"
     ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", "mix.wav", "-map", "0:v", "-map", "1:a",
         "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
