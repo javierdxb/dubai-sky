@@ -43,7 +43,7 @@ def pop(t, a, d=.35):
     return 0 if x <= 0 else 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2   # small overshoot
 
 # ---------- Dusty ----------
-def dusty(cr, x, y, r, t, grin=1.0, look=(0, 0), wave=0.0, squash=0.0, alpha=1.0, arms=True):
+def dusty(cr, x, y, r, t, grin=1.0, look=(0, 0), wave=0.0, squash=0.0, alpha=1.0, arms=True, talk=None, hat=False):
     cr.save(); cr.translate(x, y + math.sin(t * 2.6) * r * .03); cr.scale(1 + squash + .012 * math.sin(t * 5.2), 1 - squash - .012 * math.sin(t * 5.2))
     if alpha < 1: cr.push_group()
     rnd = random.Random(4)
@@ -86,13 +86,18 @@ def dusty(cr, x, y, r, t, grin=1.0, look=(0, 0), wave=0.0, squash=0.0, alpha=1.0
         cr.set_source_rgba(*rgb(BROWN)); cr.set_line_width(r * .055); cr.set_line_cap(cairo.LINE_CAP_ROUND); cr.stroke()
         cr.save(); cr.translate(sx * r * .47, r * .16); cr.scale(1, .6); cr.arc(0, 0, r * .1, 0, 6.29); cr.restore(); cr.set_source_rgba(.87, .48, .36, .38); cr.fill()
     if grin > .45:
-        k = grin; my = r * .16
-        cr.move_to(-r * .27 * k, my); cr.curve_to(-r * .2 * k, my + r * .42 * k, r * .24 * k, my + r * .42 * k, r * .3 * k, my - r * .03)
+        k = grin; my = r * .16; op = .42 if talk is None else .13 + .42 * talk
+        cr.move_to(-r * .27 * k, my); cr.curve_to(-r * .2 * k, my + r * op * k, r * .24 * k, my + r * op * k, r * .3 * k, my - r * .03)
         cr.curve_to(r * .12, my + r * .07, -r * .12, my + r * .07, -r * .27 * k, my); cr.close_path()
         cr.set_source_rgba(*rgb(BROWN)); cr.fill_preserve(); cr.save(); cr.clip()
         cr.rectangle(-r, my - r * .1, 2 * r, r * .19); cr.set_source_rgb(1, 1, 1); cr.fill(); cr.restore()
     else:
         cr.move_to(-r * .14, r * .33); cr.curve_to(-r * .06, r * .22, r * .06, r * .22, r * .14, r * .33); cr.set_source_rgba(*rgb(BROWN)); cr.set_line_width(r * .055); cr.stroke()
+    if hat:                                                          # party hat
+        cr.save(); cr.translate(r * .1, -r * .82); cr.rotate(.14); cr.move_to(-r * .3, 0); cr.line_to(0, -r * .72); cr.line_to(r * .3, 0); cr.close_path()
+        cr.set_source_rgba(*rgb(BLUE)); cr.fill_preserve(); cr.save(); cr.clip()
+        for q in range(4): cr.rectangle(-r, -r * (.14 + q * .2), 2 * r, r * .08); cr.set_source_rgba(*rgb(SUN)); cr.fill()
+        cr.restore(); cr.new_path(); cr.arc(0, -r * .74, r * .1, 0, 6.29); cr.set_source_rgb(1, 1, 1); cr.fill(); cr.restore()
     if alpha < 1: cr.pop_group_to_source(); cr.paint_with_alpha(alpha)
     cr.restore()
 
