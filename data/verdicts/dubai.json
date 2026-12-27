@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-26T02:39:40.105Z",
+ "generated_at": "2026-12-27T02:40:59.965Z",
  "city": "dubai",
  "name": "Central Dubai (DIFC)",
  "status": "live",
@@ -7,45 +7,31 @@
  "window": "10:00-16:00",
  "days": [
   {
-   "date": "2026-12-26",
-   "verdict": "Blue",
-   "level": 1,
-   "reason": "Light haze",
-   "cloudy": false,
-   "aod": 0.161,
-   "morning": {
-    "verdict": "Blue",
-    "level": 1,
-    "clearsBy": null,
-    "trend": "same"
-   }
-  },
-  {
    "date": "2026-12-27",
    "verdict": "Blue",
    "level": 1,
    "reason": "Light haze",
    "cloudy": false,
-   "aod": 0.141,
+   "aod": 0.158,
    "morning": {
-    "verdict": "Blue",
-    "level": 1,
+    "verdict": "Clear blue",
+    "level": 0,
     "clearsBy": null,
-    "trend": "same"
+    "trend": "clearer"
    }
   },
   {
    "date": "2026-12-28",
-   "verdict": "Blue",
-   "level": 1,
-   "reason": "Light haze",
-   "cloudy": false,
-   "aod": 0.189,
+   "verdict": "Milky",
+   "level": 2,
+   "reason": "Moderate haze",
+   "cloudy": true,
+   "aod": 0.205,
    "morning": {
     "verdict": "Blue",
     "level": 1,
     "clearsBy": null,
-    "trend": "same"
+    "trend": "clearer"
    }
   },
   {
@@ -53,13 +39,13 @@
    "verdict": "Blue",
    "level": 1,
    "reason": "Light haze",
-   "cloudy": true,
-   "aod": 0.198,
+   "cloudy": false,
+   "aod": 0.175,
    "morning": {
-    "verdict": "Milky",
-    "level": 2,
-    "clearsBy": 13,
-    "trend": "hazier"
+    "verdict": "Blue",
+    "level": 1,
+    "clearsBy": null,
+    "trend": "same"
    }
   },
   {
@@ -68,10 +54,24 @@
    "level": 2,
    "reason": "Moderate haze",
    "cloudy": true,
-   "aod": 0.261,
+   "aod": 0.229,
    "morning": {
     "verdict": "Milky",
     "level": 2,
+    "clearsBy": null,
+    "trend": "same"
+   }
+  },
+  {
+   "date": "2026-12-31",
+   "verdict": "Gray",
+   "level": 3,
+   "reason": "Heavy haze",
+   "cloudy": false,
+   "aod": 0.407,
+   "morning": {
+    "verdict": "Gray",
+    "level": 3,
     "clearsBy": null,
     "trend": "same"
    }
