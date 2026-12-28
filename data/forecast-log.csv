@@ -116,3 +116,8 @@ run_at_utc,run_date,target_date,lead_days,source,rules,verdict,level,reason,clou
 2026-12-27T02:40:13.211Z,2026-12-27,2026-12-29,2,forecast,v1,Blue,1,Light haze,true,0.175,36.7,42.9,68.6,37,73,6.3,0
 2026-12-27T02:40:13.211Z,2026-12-27,2026-12-30,3,forecast,v1,Milky,2,Moderate haze,true,0.23,56.5,38.7,73.2,42,99,6.3,0
 2026-12-27T02:40:13.211Z,2026-12-27,2026-12-31,4,forecast,v1,Gray,3,Heavy haze,true,0.407,63,39,79.6,54,81,5.8,0
+2026-12-28T02:44:43.292Z,2026-12-28,2026-12-28,0,forecast,v1,Milky,2,Moderate haze,false,0.202,56.8,34,68.6,38,47,6.4,0
+2026-12-28T02:44:43.292Z,2026-12-28,2026-12-29,1,forecast,v1,Blue,1,Light haze,true,0.18,32.5,40.5,63,37,74,7,0
+2026-12-28T02:44:43.292Z,2026-12-28,2026-12-30,2,forecast,v1,Milky,2,Moderate haze,true,0.255,62.3,39.2,77.8,39,100,6.6,0
+2026-12-28T02:44:43.292Z,2026-12-28,2026-12-31,3,forecast,v1,Milky,2,Moderate haze,true,0.348,61.7,51.9,90.8,57,89,5.3,0
+2026-12-28T02:44:43.292Z,2026-12-28,2027-01-01,4,forecast,v1,Gray,3,Humid air thickens the haze,true,0.423,60.8,56.6,94,73,100,8.1,0.3
