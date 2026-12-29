@@ -144,7 +144,7 @@ if __name__ == "__main__":
         os.makedirs("st2", exist_ok=True)
         for i, t in enumerate([0, AT[0][0] + 1.6, AT[1][0] + .6, AT[2][0] + .5, AT[3][0] + .5, AT[4][0] + .7, AT[4][0] + 1.5, AT[5][0] + 1.3, AT[6][0] + 1.4]): frame(t); surf.write_to_png(f"st2/{i:02d}.png")
         subprocess.run("ffmpeg -v error -y -i st2/%02d.png -vf scale=380:-1,tile=5x2 -frames:v 1 sheet2.png", shell=True, check=True); sys.exit()
-    sound("mix2.wav"); final = "Dusty episode 3 New Years Eve draft.mp4"
+    sound("mix2.wav"); final = "Dusty episode 3 New Years Eve.mp4"
     ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", "mix2.wav", "-map", "0:v", "-map", "1:a", "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-af", "loudnorm=I=-15:TP=-1.5", "-ar", "48000", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", "-shortest", "nye.part.mp4"], stdin=subprocess.PIPE)
     for i in range(int(TOTAL * FPS)): frame(i / FPS); ff.stdin.write(bytes(surf.get_data()))
     ff.stdin.close(); assert ff.wait() == 0; os.replace("nye.part.mp4", final); print(final)
