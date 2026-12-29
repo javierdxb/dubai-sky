@@ -1,5 +1,6 @@
 // Gulf Skyline — scoring rules. Haze thresholds unchanged since version 1; checked on 27 Dec 2026 against
-// 18 scored days and frozen until 10 Jan 2027. Only the Cloudy flag changed that day (thin high cloud ignored).
+// 18 scored days and frozen until 10 Jan 2027. The Cloudy flag is separate from the verdict: it counts all cloud,
+// high cloud included (ignored 27-29 Dec; a 29 Dec sky covered by high cloud showed that was wrong).
 // Shared by the web page and, later, the daily logger.
 
 export const CONFIG = {
@@ -76,8 +77,6 @@ export function scoreDays(air, weather, cfg = CONFIG, opts = {}) {
     const pm10 = mean(aIdx.map((i) => air.pm10[i]));
     const humidity = mean(wWin.map((i) => weather.relative_humidity_2m[i]));
     const cloud = mean(wWin.map((i) => weather.cloud_cover[i]));
-    // Low and mid cloud darken the sky; thin high cloud does not. Use them alone when the source has them.
-    const lowMid = weather.cloud_cover_low_mid ? mean(wWin.map((i) => weather.cloud_cover_low_mid[i])) : null;
     const wind = mean(wWin.map((i) => weather.wind_speed_10m[i]));
 
     // Rain in the 24 hours before the window starts.
@@ -153,7 +152,7 @@ export function scoreDays(air, weather, cfg = CONFIG, opts = {}) {
       level,
       verdict: VERDICTS[level],
       reason,
-      cloudy: (lowMid ?? cloud) !== null && (lowMid ?? cloud) > cfg.cloudy,
+      cloudy: cloud !== null && cloud > cfg.cloudy, // the air can be clear and the blue still hidden
       confidence,
       morning,
       values: { aod, dust, pm25, pm10, humidity, cloud, wind, rain },

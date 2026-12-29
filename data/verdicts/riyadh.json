@@ -25,7 +25,7 @@
    "verdict": "Gray",
    "level": 3,
    "reason": "Heavy haze",
-   "cloudy": false,
+   "cloudy": true,
    "aod": 0.678,
    "morning": {
     "verdict": "Gray",

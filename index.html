@@ -65,6 +65,10 @@
   .lv1 { background: linear-gradient(160deg, var(--blue-a), var(--blue-b)); }
   .lv2 { background: linear-gradient(160deg, var(--milky-a), var(--milky-b)); }
   .lv3 { background: linear-gradient(160deg, var(--gray-a), var(--gray-b)); }
+  /* clear air under a covered sky: cloud gray on top, the day's blue at the horizon */
+  .lv0.cloudy { background: linear-gradient(180deg, #64717e, #55708d 55%, #2f6db8); }
+  .lv1.cloudy { background: linear-gradient(180deg, #687582, #5a7490 55%, #3f79b5); }
+  .today .but { font-size: 24px; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 6px; }
   .lvx { background: linear-gradient(160deg, #6b7580, #9aa3ab); }
 
   .list { background: var(--card); border-radius: 18px; overflow: hidden; }
@@ -128,7 +132,7 @@
     <li><strong>Humidity</strong>: moist air makes particles swell, so the haze looks thicker.</li>
     <li><strong>Dust</strong>: desert dust near the ground grays the horizon.</li>
     <li><strong>Rain</strong>: washes particles out of the air, often leaving a bluer day after.</li>
-    <li><strong>Cloud</strong>: shown separately as "cloudy", because clouds and haze are different things.</li>
+    <li><strong>Cloud</strong>: shown separately as "but cloudy". The verdict is about how clear the air is, so on a cloudy day the towers can look sharp while clouds hide the blue sky.</li>
   </ul>
   <p>The verdicts, from bluest to grayest:</p>
   <ul class="levels">
@@ -147,7 +151,7 @@
 </footer>
 
 <script type="module">
-import { CITIES, cityConfig, scoreDays, apiUrls, todayIn } from "./score.js?v=7";
+import { CITIES, cityConfig, scoreDays, apiUrls, todayIn } from "./score.js?v=8";
 import { FEATURES, EXPERIENCES } from "./config.js?v=4";
 
 const PREVIEW_PLANS = new URLSearchParams(location.search).get("preview") === "affiliates";
@@ -230,13 +234,13 @@ function render(days, fetchedAt, stale) {
 
   const t = days[0];
   $("today").innerHTML = `
-    <div class="today ${lvClass(t.level)} ${darkText(t.level) ? "dark-text" : ""}">
+    <div class="today ${lvClass(t.level)} ${t.cloudy ? "cloudy" : ""} ${darkText(t.level) ? "dark-text" : ""}">
       <div class="label">Today · midday (10:00–16:00)</div>
       <div class="verdict">${t.verdict}</div>
-      <div class="reason">${t.reason}</div>
+      ${t.cloudy ? `<div class="but">☁︎ but cloudy</div>` : ""}
+      <div class="reason">${t.reason}${t.cloudy ? (t.level <= 1 ? ". Clouds may hide the blue sky." : ", and clouds on top.") : ""}</div>
       ${morningLine(t) ? `<div class="morning">${morningLine(t)}</div>` : ""}
       <div class="meta">
-        ${t.cloudy ? `<span class="chip">☁︎ Cloudy</span>` : ""}
         <span class="chip">AOD ${fmt(t.values.aod, 2)}</span>
         <span class="chip">Humidity ${fmt(t.values.humidity)}%</span>
       </div>
@@ -244,13 +248,13 @@ function render(days, fetchedAt, stale) {
 
   $("list").innerHTML = days.slice(1).map((d) => `
     <div class="row">
-      <div class="swatch ${lvClass(d.level)}"></div>
+      <div class="swatch ${lvClass(d.level)} ${d.cloudy ? "cloudy" : ""}"></div>
       <div class="main">
         <div class="day">${dayName(d.date, d.dayIndex)}</div>
-        <div class="why">${d.reason}${d.cloudy ? " · cloudy" : ""}${d.morning && d.morning.trend === "hazier" ? ` · ${d.morning.verdict.toLowerCase()} morning` : ""}</div>
+        <div class="why">${d.reason}${d.cloudy && d.level <= 1 ? " · clouds may hide the blue" : ""}${d.morning && d.morning.trend === "hazier" ? ` · ${d.morning.verdict.toLowerCase()} morning` : ""}</div>
       </div>
       <div>
-        <div class="v">${d.verdict}</div>
+        <div class="v">${d.verdict}${d.cloudy ? " ☁︎" : ""}</div>
         <div class="conf">${d.confidence} confidence</div>
       </div>
     </div>`).join("");

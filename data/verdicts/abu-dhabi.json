@@ -11,7 +11,7 @@
    "verdict": "Blue",
    "level": 1,
    "reason": "Light haze",
-   "cloudy": false,
+   "cloudy": true,
    "aod": 0.199,
    "morning": {
     "verdict": "Blue",
@@ -25,7 +25,7 @@
    "verdict": "Milky",
    "level": 2,
    "reason": "Moderate haze",
-   "cloudy": false,
+   "cloudy": true,
    "aod": 0.225,
    "morning": {
     "verdict": "Milky",
@@ -39,7 +39,7 @@
    "verdict": "Milky",
    "level": 2,
    "reason": "Moderate haze",
-   "cloudy": false,
+   "cloudy": true,
    "aod": 0.313,
    "morning": {
     "verdict": "Gray",
@@ -53,7 +53,7 @@
    "verdict": "Gray",
    "level": 3,
    "reason": "Heavy haze",
-   "cloudy": false,
+   "cloudy": true,
    "aod": 0.517,
    "morning": {
     "verdict": "Gray",

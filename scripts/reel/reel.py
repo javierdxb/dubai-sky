@@ -72,11 +72,12 @@ def hook_lines(data):
     """The opening line. It must be true to the forecast and readable on the very first frame."""
     today = data["days"][0]; nxt = data["days"][1:5]
     name = lambda d: day_label(d["date"], "%A")
+    if today["level"] <= 1 and today.get("cloudy"): return ["Clear air", "today. Shame", "about the clouds."]
     if today["level"] <= 1:
         worse = [d for d in nxt if d["level"] >= 2]
         if worse: return ["See the view", "today, not", name(worse[0]) + "."]
         return ["Is Dubai's sky", "blue today?"]
-    better = [d for d in nxt if d["level"] <= 1]
+    better = [d for d in nxt if d["level"] <= 1 and not d.get("cloudy")]
     if better: return ["Don't book", "the view today.", "Try " + name(better[0]) + "."]
     return ["Where did", "the skyline go?"]
 
@@ -85,7 +86,9 @@ def hhmm(v):
 
 def draw(cr, t, data):
     today = data["days"][0]; nxt = data["days"][1:5]
-    lv = LEVELS[today["level"]]
+    lv = dict(LEVELS[today["level"]])
+    if today.get("cloudy") and today["level"] <= 1:     # clear air under a covered sky
+        lv["sky"] = mix(lv["sky"], (0x9A, 0xA4, 0xAE), 0.6); lv["sun"] = lv["sun"] * 0.3
     c = span(t, 1.7, 2.6)                      # colour change from neutral to today's sky
     sky = mix(NEUTRAL, lv["sky"], c); band = mix(NEUTRAL_BAND, lv["band"], c)
     ink = lv["ink"] if c > 0.5 else (255, 255, 255)
@@ -117,7 +120,7 @@ def draw(cr, t, data):
     size = fit(cr, word, 210, W - 2 * x0)
     pa = span(t, 2.1, 2.5) * out
     text(cr, word, x0, 558, size, ink, pa, face="Inter Display", bold=True, scale=0.9 + 0.1 * pa if out == 1 else 1.0)
-    text(cr, today["reason"] + (", some clouds" if today.get("cloudy") else ""), x0, 636, 56, ink, span(t, 2.5, 3.0) * out)
+    text(cr, today["reason"] + (", but cloudy" if today.get("cloudy") else ""), x0, 636, 56, ink, span(t, 2.5, 3.0) * out)
     m = today.get("morning") or {}
     if m.get("verdict") and m["verdict"] != word:
         line = "Morning: " + m["verdict"].lower() + (", clears by " + hhmm(m["clearsBy"]) if m.get("clearsBy") else "")
