@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-28T02:45:42.818Z",
+ "generated_at": "2026-12-29T03:46:46.207Z",
  "city": "doha",
  "name": "Doha (West Bay)",
  "status": "beta",
@@ -7,12 +7,12 @@
  "window": "10:00-16:00",
  "days": [
   {
-   "date": "2026-12-28",
+   "date": "2026-12-29",
    "verdict": "Milky",
    "level": 2,
    "reason": "Moderate haze",
    "cloudy": false,
-   "aod": 0.233,
+   "aod": 0.206,
    "morning": {
     "verdict": "Milky",
     "level": 2,
@@ -21,26 +21,12 @@
    }
   },
   {
-   "date": "2026-12-29",
-   "verdict": "Blue",
-   "level": 1,
-   "reason": "Light haze",
-   "cloudy": false,
-   "aod": 0.169,
-   "morning": {
-    "verdict": "Milky",
-    "level": 2,
-    "clearsBy": 9,
-    "trend": "hazier"
-   }
-  },
-  {
    "date": "2026-12-30",
    "verdict": "Milky",
    "level": 2,
    "reason": "Moderate haze",
    "cloudy": false,
-   "aod": 0.261,
+   "aod": 0.289,
    "morning": {
     "verdict": "Milky",
     "level": 2,
@@ -54,12 +40,12 @@
    "level": 2,
    "reason": "Moderate haze",
    "cloudy": false,
-   "aod": 0.368,
+   "aod": 0.357,
    "morning": {
-    "verdict": "Milky",
-    "level": 2,
-    "clearsBy": null,
-    "trend": "same"
+    "verdict": "Gray",
+    "level": 3,
+    "clearsBy": 9,
+    "trend": "hazier"
    }
   },
   {
@@ -67,11 +53,25 @@
    "verdict": "Milky",
    "level": 2,
    "reason": "Moderate haze",
-   "cloudy": false,
-   "aod": 0.237,
+   "cloudy": true,
+   "aod": 0.325,
    "morning": {
-    "verdict": "Milky",
-    "level": 2,
+    "verdict": "Gray",
+    "level": 3,
+    "clearsBy": 7,
+    "trend": "hazier"
+   }
+  },
+  {
+   "date": "2027-01-02",
+   "verdict": "Blue",
+   "level": 1,
+   "reason": "Light haze",
+   "cloudy": false,
+   "aod": 0.181,
+   "morning": {
+    "verdict": "Blue",
+    "level": 1,
     "clearsBy": null,
     "trend": "same"
    }
