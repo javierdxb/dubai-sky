@@ -120,7 +120,7 @@ def draw(cr, t, data):
     size = fit(cr, word, 210, W - 2 * x0)
     pa = span(t, 2.1, 2.5) * out
     text(cr, word, x0, 558, size, ink, pa, face="Inter Display", bold=True, scale=0.9 + 0.1 * pa if out == 1 else 1.0)
-    text(cr, today["reason"] + (", but cloudy" if today.get("cloudy") else ""), x0, 636, 56, ink, span(t, 2.5, 3.0) * out)
+    text(cr, today["reason"] + ((", but cloudy" if today["level"] <= 1 else ", clouds") if today.get("cloudy") else ""), x0, 636, 56, ink, span(t, 2.5, 3.0) * out)
     m = today.get("morning") or {}
     if m.get("verdict") and m["verdict"] != word:
         line = "Morning: " + m["verdict"].lower() + (", clears by " + hhmm(m["clearsBy"]) if m.get("clearsBy") else "")
