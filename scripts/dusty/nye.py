@@ -4,7 +4,7 @@ import sys, os, math, random, json, subprocess
 stills = "--stills" in sys.argv; sys.argv = ["x", "am_michael"]
 import ep1 as E
 from ep1 import *
-FC = next(d for d in json.load(open("/home/claude/dubai-sky/data/verdicts/dubai.json"))["days"] if d["date"] == "2026-12-31")
+FC = next((d for d in json.load(open("/home/claude/dubai-sky/data/verdicts/dubai.json"))["days"] if d["date"] == "2026-12-31"), {"level": 2, "verdict": "Milky", "reason": "Moderate haze"})
 COMING = FC["level"] >= 2; TAG = "yes" if COMING else "no"
 LINES = [("a", "You paid seventeen hundred and fifty dirhams for New Year's Eve?"), ("b", "Cute. I'm coming for free."),
          ("c", "They close the roads at four."), ("d", "I don't use roads."), ("e", "And my seat? Right in front of yours."),
