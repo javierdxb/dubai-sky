@@ -1,30 +1,13 @@
 {
- "generated_at": "2026-12-29T03:56:01.585Z",
+ "generated_at": "2026-12-30T02:44:41.829Z",
  "city": "abu-dhabi",
  "name": "Abu Dhabi (Corniche)",
  "version": "v0",
  "west_point": {
-  "lat": 24.235078985777484,
-  "lon": 53.83678658046996
+  "lat": 24.235637813666717,
+  "lon": 53.83648919390716
  },
  "days": [
-  {
-   "date": "2026-12-29",
-   "sunset": "17:44",
-   "score": 2,
-   "label": "Pale",
-   "reason": "Light haze softens the colours, overcast",
-   "inputs": {
-    "aod": 0.22676783800125122,
-    "high": 93.7,
-    "mid": 11.7,
-    "low": 0,
-    "rh": 50.7,
-    "westLow": 0,
-    "westMid": 0,
-    "westHigh": 57.8
-   }
-  },
   {
    "date": "2026-12-30",
    "sunset": "17:44",
@@ -32,31 +15,31 @@
    "label": "Pale",
    "reason": "Light haze softens the colours, overcast",
    "inputs": {
-    "aod": 0.20174062252044678,
+    "aod": 0.21297436952590942,
     "high": 100,
-    "mid": 98.4,
+    "mid": 64.1,
     "low": 0,
-    "rh": 39,
+    "rh": 41.3,
     "westLow": 0,
-    "westMid": 93.7,
-    "westHigh": 100
+    "westMid": 49.2,
+    "westHigh": 79.7
    }
   },
   {
    "date": "2026-12-31",
    "sunset": "17:45",
-   "score": 1,
+   "score": 1.5,
    "label": "Dull",
-   "reason": "Hazy: the sun fades before it reaches the horizon, overcast",
+   "reason": "Light haze softens the colours, overcast",
    "inputs": {
-    "aod": 0.3837638795375824,
+    "aod": 0.2963441014289856,
     "high": 100,
-    "mid": 94.5,
+    "mid": 9.4,
     "low": 0,
-    "rh": 49.7,
-    "westLow": 0,
-    "westMid": 84.4,
-    "westHigh": 98.4
+    "rh": 70.2,
+    "westLow": 0.8,
+    "westMid": 3.9,
+    "westHigh": 100
    }
   },
   {
@@ -64,21 +47,38 @@
    "sunset": "17:46",
    "score": 1.5,
    "label": "Dull",
-   "reason": "Some low cloud toward the sun, clean air, overcast",
+   "reason": "Light haze softens the colours, overcast, humid",
    "inputs": {
-    "aod": 0.18512409925460815,
-    "high": 100,
-    "mid": 87.5,
-    "low": 4.7,
-    "rh": 64.7,
-    "westLow": 42.2,
-    "westMid": 94.5,
-    "westHigh": 99.2
+    "aod": 0.318206250667572,
+    "high": 99.2,
+    "mid": 100,
+    "low": 0,
+    "rh": 80.1,
+    "westLow": 0,
+    "westMid": 100,
+    "westHigh": 100
    }
   },
   {
    "date": "2027-01-02",
    "sunset": "17:46",
+   "score": 3,
+   "label": "Clean",
+   "reason": "Clean air",
+   "inputs": {
+    "aod": 0.19830793142318726,
+    "high": 0,
+    "mid": 0,
+    "low": 8.6,
+    "rh": 52.5,
+    "westLow": 0.8,
+    "westMid": 0,
+    "westHigh": 0
+   }
+  },
+  {
+   "date": "2027-01-03",
+   "sunset": "17:47",
    "score": 2.5,
    "label": "Clean",
    "reason": "No haze forecast yet for this evening",
@@ -86,8 +86,8 @@
     "aod": null,
     "high": 0,
     "mid": 0,
-    "low": 13.3,
-    "rh": 56.2,
+    "low": 0,
+    "rh": 50.6,
     "westLow": 0,
     "westMid": 0,
     "westHigh": 0

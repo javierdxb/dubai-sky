@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-29T03:56:00.412Z",
+ "generated_at": "2026-12-30T02:44:40.486Z",
  "city": "dubai",
  "name": "Central Dubai (DIFC)",
  "status": "live",
@@ -7,26 +7,12 @@
  "window": "10:00-16:00",
  "days": [
   {
-   "date": "2026-12-29",
-   "verdict": "Blue",
-   "level": 1,
-   "reason": "Light haze",
-   "cloudy": true,
-   "aod": 0.182,
-   "morning": {
-    "verdict": "Blue",
-    "level": 1,
-    "clearsBy": null,
-    "trend": "same"
-   }
-  },
-  {
    "date": "2026-12-30",
    "verdict": "Milky",
    "level": 2,
    "reason": "Moderate haze",
    "cloudy": true,
-   "aod": 0.303,
+   "aod": 0.261,
    "morning": {
     "verdict": "Milky",
     "level": 2,
@@ -40,26 +26,26 @@
    "level": 2,
    "reason": "Moderate haze",
    "cloudy": true,
-   "aod": 0.303,
+   "aod": 0.365,
    "morning": {
     "verdict": "Gray",
     "level": 3,
-    "clearsBy": 10,
+    "clearsBy": 9,
     "trend": "hazier"
    }
   },
   {
    "date": "2027-01-01",
-   "verdict": "Gray",
-   "level": 3,
-   "reason": "Heavy haze",
+   "verdict": "Milky",
+   "level": 2,
+   "reason": "Moderate haze",
    "cloudy": true,
-   "aod": 0.424,
+   "aod": 0.389,
    "morning": {
     "verdict": "Gray",
     "level": 3,
-    "clearsBy": null,
-    "trend": "same"
+    "clearsBy": 13,
+    "trend": "hazier"
    }
   },
   {
@@ -68,7 +54,21 @@
    "level": 0,
    "reason": "Rain has washed the air",
    "cloudy": false,
-   "aod": 0.121,
+   "aod": 0.14,
+   "morning": {
+    "verdict": "Clear blue",
+    "level": 0,
+    "clearsBy": null,
+    "trend": "same"
+   }
+  },
+  {
+   "date": "2027-01-03",
+   "verdict": "Clear blue",
+   "level": 0,
+   "reason": "Very little haze",
+   "cloudy": false,
+   "aod": 0.116,
    "morning": {
     "verdict": "Clear blue",
     "level": 0,
