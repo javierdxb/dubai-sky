@@ -18,4 +18,4 @@ date,score,place,cloudy,fog,dust,rain,notes
 2026-12-23,1,,no,,,,"Clear blue (reported in chat at 16:54). Quite a lot of haze in the morning according to Javier; the forecast had the morning as Clear blue too"
 2026-12-24,2,DIFC,,,,,"Blue (reported in chat at 13:39). At 09:05 JBR and Marina were overcast with cumulus while DIFC was fairly clear; see field-notes.csv"
 2026-12-27,2,,,,,,"Blue (reported in chat at 17:46, for midday). Place not given. First day of the frozen-rules validation; forecast Blue"
-2026-12-29,2.5,,yes,,,,"PROVISIONAL, set by Claude from Javier's description, waiting for his yes: 08:30 sand-coloured haze on the horizon, skyline visible from quite far; the same around midday with the haze clearing a bit; sky overcast all day. Forecast Blue"
+2026-12-29,2.5,,yes,,,,"Number proposed by Claude from the description below and confirmed by Javier on 30 Dec: 08:30 sand-coloured haze on the horizon, skyline visible from quite far; the same around midday with the haze clearing a bit; sky overcast all day. Forecast Blue"
