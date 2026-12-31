@@ -80,3 +80,4 @@ date,level,city,points,aod550_mean,aod550_min,aod550_max,angstrom_mean
 2026-12-28,AOD10,muscat,60,0.094,0.054,0.363,0.53
 2026-12-28,AOD15,muscat,40,0.061,0.054,0.083,0.68
 2026-12-29,AOD10,muscat,18,0.272,0.049,1.411,0.31
+2026-12-30,AOD10,muscat,18,0.759,0.282,1.575,-0.06

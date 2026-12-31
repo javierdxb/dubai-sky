@@ -1,44 +1,27 @@
 {
- "generated_at": "2026-12-30T02:44:41.274Z",
+ "generated_at": "2026-12-31T02:44:06.306Z",
  "city": "dubai",
  "name": "Central Dubai (DIFC)",
  "version": "v0",
  "west_point": {
-  "lat": 24.97420694075014,
-  "lon": 54.74407488526552
+  "lat": 24.97484307036855,
+  "lon": 54.74373281081358
  },
  "days": [
   {
-   "date": "2026-12-30",
-   "sunset": "17:39",
-   "score": 2,
-   "label": "Pale",
-   "reason": "Light haze softens the colours, overcast",
-   "inputs": {
-    "aod": 0.24426770210266113,
-    "high": 98.4,
-    "mid": 13.3,
-    "low": 0,
-    "rh": 34.1,
-    "westLow": 0,
-    "westMid": 24.2,
-    "westHigh": 96.1
-   }
-  },
-  {
    "date": "2026-12-31",
    "sunset": "17:40",
-   "score": 1.5,
+   "score": 1,
    "label": "Dull",
-   "reason": "Light haze softens the colours, overcast",
+   "reason": "Hazy: the sun fades before it reaches the horizon, overcast",
    "inputs": {
-    "aod": 0.33942365646362305,
-    "high": 99.2,
-    "mid": 4.7,
-    "low": 0,
-    "rh": 51.5,
-    "westLow": 0,
-    "westMid": 9.4,
+    "aod": 0.3914416432380676,
+    "high": 100,
+    "mid": 10.2,
+    "low": 3.1,
+    "rh": 58,
+    "westLow": 0.8,
+    "westMid": 7.8,
     "westHigh": 100
    }
   },
@@ -49,14 +32,14 @@
    "label": "Dull",
    "reason": "Light haze softens the colours, overcast",
    "inputs": {
-    "aod": 0.26586461067199707,
-    "high": 98.4,
+    "aod": 0.3131445646286011,
+    "high": 97.7,
     "mid": 100,
-    "low": 13.3,
-    "rh": 77.3,
-    "westLow": 16.4,
+    "low": 18,
+    "rh": 76.7,
+    "westLow": 13.3,
     "westMid": 100,
-    "westHigh": 100
+    "westHigh": 99.2
    }
   },
   {
@@ -66,12 +49,12 @@
    "label": "Clean",
    "reason": "Clean air",
    "inputs": {
-    "aod": 0.10794833302497864,
+    "aod": 0.14448924362659454,
     "high": 0,
     "mid": 0,
-    "low": 0.8,
-    "rh": 48.3,
-    "westLow": 1.6,
+    "low": 22.7,
+    "rh": 53.1,
+    "westLow": 17.2,
     "westMid": 0,
     "westHigh": 0
    }
@@ -79,18 +62,35 @@
   {
    "date": "2027-01-03",
    "sunset": "17:42",
-   "score": 2.5,
+   "score": 3,
    "label": "Clean",
-   "reason": "No haze forecast yet for this evening",
+   "reason": "Clean air",
    "inputs": {
-    "aod": null,
+    "aod": 0.12887579202651978,
     "high": 0,
     "mid": 0,
-    "low": 1.6,
-    "rh": 45.8,
+    "low": 0.8,
+    "rh": 46.1,
     "westLow": 0,
     "westMid": 0,
     "westHigh": 0
+   }
+  },
+  {
+   "date": "2027-01-04",
+   "sunset": "17:42",
+   "score": 4,
+   "label": "Colourful",
+   "reason": "No haze forecast yet for this evening, mid/high clouds to catch the colour",
+   "inputs": {
+    "aod": null,
+    "high": 39.8,
+    "mid": 0,
+    "low": 0,
+    "rh": 51.3,
+    "westLow": 0,
+    "westMid": 0,
+    "westHigh": 89.1
    }
   }
  ]

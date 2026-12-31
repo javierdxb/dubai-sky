@@ -1,45 +1,28 @@
 {
- "generated_at": "2026-12-30T02:44:42.929Z",
+ "generated_at": "2026-12-31T02:44:08.099Z",
  "city": "muscat",
  "name": "Muscat (Qurum)",
  "version": "v0",
  "west_point": {
-  "lat": 23.377223009483004,
-  "lon": 57.949196784908175
+  "lat": 23.377850578184304,
+  "lon": 57.94886885107492
  },
  "days": [
   {
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "sunset": "17:30",
    "score": 2,
    "label": "Pale",
-   "reason": "Clean air, overcast",
-   "inputs": {
-    "aod": 0.19189751148223877,
-    "high": 100,
-    "mid": 23.4,
-    "low": 9.4,
-    "rh": 58.1,
-    "westLow": 0,
-    "westMid": 37.5,
-    "westHigh": 100
-   }
-  },
-  {
-   "date": "2026-12-31",
-   "sunset": "17:30",
-   "score": 2.5,
-   "label": "Clean",
    "reason": "Some low cloud toward the sun, light haze softens the colours, some clouds to catch the colour",
    "inputs": {
-    "aod": 0.28503018617630005,
-    "high": 79.7,
-    "mid": 0.8,
-    "low": 0.8,
-    "rh": 65.9,
-    "westLow": 54.7,
-    "westMid": 0,
-    "westHigh": 68
+    "aod": 0.3487843871116638,
+    "high": 80.5,
+    "mid": 3.1,
+    "low": 1.6,
+    "rh": 63,
+    "westLow": 49.2,
+    "westMid": 8.6,
+    "westHigh": 86.7
    }
   },
   {
@@ -47,50 +30,67 @@
    "sunset": "17:31",
    "score": 1,
    "label": "Dull",
-   "reason": "Hazy: the sun fades before it reaches the horizon, overcast",
+   "reason": "Some low cloud toward the sun, hazy: the sun fades before it reaches the horizon, overcast",
    "inputs": {
-    "aod": 0.3962819576263428,
-    "high": 97.7,
-    "mid": 0,
+    "aod": 0.4903467297554016,
+    "high": 95.3,
+    "mid": 1.6,
     "low": 0,
-    "rh": 59.5,
-    "westLow": 7,
-    "westMid": 27.3,
-    "westHigh": 100
+    "rh": 62.6,
+    "westLow": 32,
+    "westMid": 46.1,
+    "westHigh": 98.4
    }
   },
   {
    "date": "2027-01-02",
    "sunset": "17:32",
-   "score": 3,
+   "score": 2.5,
    "label": "Clean",
    "reason": "Light haze softens the colours",
    "inputs": {
-    "aod": 0.20059606432914734,
+    "aod": 0.32182618975639343,
     "high": 0,
-    "mid": 2.3,
+    "mid": 0,
     "low": 0,
-    "rh": 58.9,
-    "westLow": 5.5,
-    "westMid": 0.8,
+    "rh": 55.1,
+    "westLow": 0,
+    "westMid": 0,
     "westHigh": 0
    }
   },
   {
    "date": "2027-01-03",
    "sunset": "17:32",
-   "score": 2.5,
+   "score": 3,
    "label": "Clean",
-   "reason": "No haze forecast yet for this evening",
+   "reason": "Clean air",
    "inputs": {
-    "aod": null,
+    "aod": 0.07304925471544266,
     "high": 0,
     "mid": 0,
-    "low": 0,
-    "rh": 48.1,
-    "westLow": 0.8,
+    "low": 1.6,
+    "rh": 51.4,
+    "westLow": 3.1,
     "westMid": 0,
     "westHigh": 0
+   }
+  },
+  {
+   "date": "2027-01-04",
+   "sunset": "17:33",
+   "score": 3,
+   "label": "Clean",
+   "reason": "No haze forecast yet for this evening, some clouds to catch the colour",
+   "inputs": {
+    "aod": null,
+    "high": 75.8,
+    "mid": 0,
+    "low": 0,
+    "rh": 50.1,
+    "westLow": 0.8,
+    "westMid": 0,
+    "westHigh": 38.3
    }
   }
  ]

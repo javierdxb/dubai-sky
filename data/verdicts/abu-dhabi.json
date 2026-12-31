@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-30T02:44:40.486Z",
+ "generated_at": "2026-12-31T02:44:05.482Z",
  "city": "abu-dhabi",
  "name": "Abu Dhabi (Corniche)",
  "status": "beta",
@@ -7,12 +7,12 @@
  "window": "10:00-16:00",
  "days": [
   {
-   "date": "2026-12-30",
+   "date": "2026-12-31",
    "verdict": "Milky",
    "level": 2,
    "reason": "Moderate haze",
    "cloudy": true,
-   "aod": 0.236,
+   "aod": 0.332,
    "morning": {
     "verdict": "Milky",
     "level": 2,
@@ -21,26 +21,12 @@
    }
   },
   {
-   "date": "2026-12-31",
-   "verdict": "Milky",
-   "level": 2,
-   "reason": "Moderate haze",
-   "cloudy": true,
-   "aod": 0.338,
-   "morning": {
-    "verdict": "Gray",
-    "level": 3,
-    "clearsBy": 9,
-    "trend": "hazier"
-   }
-  },
-  {
    "date": "2027-01-01",
    "verdict": "Gray",
    "level": 3,
    "reason": "Humid air thickens the haze",
    "cloudy": true,
-   "aod": 0.431,
+   "aod": 0.357,
    "morning": {
     "verdict": "Gray",
     "level": 3,
@@ -50,14 +36,14 @@
   },
   {
    "date": "2027-01-02",
-   "verdict": "Blue",
-   "level": 1,
-   "reason": "Light haze",
+   "verdict": "Milky",
+   "level": 2,
+   "reason": "Moderate haze",
    "cloudy": false,
-   "aod": 0.196,
+   "aod": 0.241,
    "morning": {
-    "verdict": "Blue",
-    "level": 1,
+    "verdict": "Milky",
+    "level": 2,
     "clearsBy": null,
     "trend": "same"
    }
@@ -68,7 +54,21 @@
    "level": 0,
    "reason": "Very little haze",
    "cloudy": false,
-   "aod": 0.067,
+   "aod": 0.068,
+   "morning": {
+    "verdict": "Clear blue",
+    "level": 0,
+    "clearsBy": null,
+    "trend": "same"
+   }
+  },
+  {
+   "date": "2027-01-04",
+   "verdict": "Clear blue",
+   "level": 0,
+   "reason": "Very little haze",
+   "cloudy": false,
+   "aod": 0.1,
    "morning": {
     "verdict": "Clear blue",
     "level": 0,
