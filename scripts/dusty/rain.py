@@ -18,7 +18,7 @@ for a, (t0, t1) in zip(CL, AT):
         j = int((i / FPS - t0) * SR); w = a[max(0, j - 500):j + 500]; ENV[i] = min(1, 4.2 * float(np.sqrt(np.mean(w ** 2)))) if len(w) else 0
 N.ENV = ENV
 RED = (0xD8, 0x3A, 0x34); MUD = (0xA8, 0x80, 0x4E); STORM, STORM_LOW = (0x55, 0x60, 0x6E), (0x7C, 0x86, 0x91); HAZY, HAZY_LOW = (0x8F, 0xA2, 0xB4), (0xC9, 0xC2, 0xB0)
-TOWN = -560
+TOWN = -528
 def mixc(a, b, k): return tuple(a[i] + (b[i] - a[i]) * k for i in range(3))
 def town(cr, color):
     cr.save(); cr.translate(330, 0); city(cr, color, TOWN); cr.restore(); cr.save(); cr.translate(-750, 0); city(cr, color, TOWN, spire=False); cr.restore()
