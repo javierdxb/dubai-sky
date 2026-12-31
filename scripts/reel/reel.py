@@ -57,6 +57,12 @@ def text(cr, s, x, y, size, color, alpha=1.0, face="Inter", bold=False, anchor="
     cr.restore()
     return ext[4]
 
+def shrink(cr, s, size, maxw):
+    """Largest size up to `size` at which the line fits maxw."""
+    cr.select_font_face("Inter", cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_NORMAL); cr.set_font_size(size)
+    return min(size, size * maxw / max(1, cr.text_extents(s)[4]))
+
+
 def fit(cr, s, size, maxw, face="Inter Display", bold=True):
     cr.select_font_face(face, cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD if bold else cairo.FONT_WEIGHT_NORMAL)
     while size > 60:
@@ -120,7 +126,8 @@ def draw(cr, t, data):
     size = fit(cr, word, 210, W - 2 * x0)
     pa = span(t, 2.1, 2.5) * out
     text(cr, word, x0, 558, size, ink, pa, face="Inter Display", bold=True, scale=0.9 + 0.1 * pa if out == 1 else 1.0)
-    text(cr, today["reason"] + ((", but cloudy" if today["level"] <= 1 else ", clouds") if today.get("cloudy") else ""), x0, 636, 56, ink, span(t, 2.5, 3.0) * out)
+    why = today["reason"] + ((", but cloudy" if today["level"] <= 1 else ", clouds") if today.get("cloudy") else "")
+    text(cr, why, x0, 636, shrink(cr, why, 56, 860), ink, span(t, 2.5, 3.0) * out)
     m = today.get("morning") or {}
     if m.get("verdict") and m["verdict"] != word:
         line = "Morning: " + m["verdict"].lower() + (", clears by " + hhmm(m["clearsBy"]) if m.get("clearsBy") else "")
@@ -138,7 +145,8 @@ def draw(cr, t, data):
             cr.set_source_rgba(*rgb(SQUARE[d["level"]], ra)); rrect(cr, x0 + 130, ry - 34, 42, 42, 11); cr.fill()
             text(cr, d["verdict"], x0 + 194, ry, 42, NAVY, ra, bold=True)
             clouds = ", clouds" if d.get("cloudy") else ""
-            text(cr, d["reason"] + clouds, x0 + 440, ry, 36, (0x4A, 0x5A, 0x70), ra)
+            why = d["reason"].replace("Humid air thickens the haze", "Humid, thicker haze") + clouds
+            text(cr, why, x0 + 440, ry, shrink(cr, why, 36, 415), (0x4A, 0x5A, 0x70), ra)
 
     # end card
     e = span(t, 8.3, 8.9)
