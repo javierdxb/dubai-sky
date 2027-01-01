@@ -1,42 +1,25 @@
 {
- "generated_at": "2026-12-31T02:44:07.506Z",
+ "generated_at": "2027-01-01T02:46:57.041Z",
  "city": "doha",
  "name": "Doha (West Bay)",
  "version": "v0",
  "west_point": {
-  "lat": 25.084633391399578,
-  "lon": 50.993361998436946
+  "lat": 25.085344910698957,
+  "lon": 50.99297995738448
  },
  "days": [
   {
-   "date": "2026-12-31",
-   "sunset": "16:55",
-   "score": 1,
-   "label": "Dull",
-   "reason": "Hazy: the sun fades before it reaches the horizon, overcast",
-   "inputs": {
-    "aod": 0.45757603645324707,
-    "high": 97.7,
-    "mid": 21.1,
-    "low": 0,
-    "rh": 54.9,
-    "westLow": 0,
-    "westMid": 22.7,
-    "westHigh": 94.5
-   }
-  },
-  {
    "date": "2027-01-01",
    "sunset": "16:55",
-   "score": 2.5,
+   "score": 3,
    "label": "Clean",
-   "reason": "Light haze softens the colours",
+   "reason": "Clean air",
    "inputs": {
-    "aod": 0.2911641597747803,
+    "aod": 0.17300420999526978,
     "high": 0,
     "mid": 0,
     "low": 0,
-    "rh": 50.7,
+    "rh": 43.5,
     "westLow": 0,
     "westMid": 0,
     "westHigh": 0
@@ -45,16 +28,16 @@
   {
    "date": "2027-01-02",
    "sunset": "16:56",
-   "score": 2.5,
+   "score": 3,
    "label": "Clean",
    "reason": "Light haze softens the colours",
    "inputs": {
-    "aod": 0.2536053955554962,
+    "aod": 0.24597877264022827,
     "high": 0,
     "mid": 0,
-    "low": 15.6,
-    "rh": 54.4,
-    "westLow": 0,
+    "low": 43,
+    "rh": 47.9,
+    "westLow": 1.6,
     "westMid": 0,
     "westHigh": 0
    }
@@ -62,35 +45,52 @@
   {
    "date": "2027-01-03",
    "sunset": "16:57",
-   "score": 4.5,
-   "label": "Fiery",
-   "reason": "Clean air, mid/high clouds to catch the colour",
+   "score": 2,
+   "label": "Pale",
+   "reason": "Clean air, overcast",
    "inputs": {
-    "aod": 0.17838621139526367,
-    "high": 35.9,
+    "aod": 0.17868629097938538,
+    "high": 93,
     "mid": 0,
-    "low": 40.6,
-    "rh": 52.1,
-    "westLow": 4.7,
+    "low": 21.9,
+    "rh": 48.8,
+    "westLow": 2.3,
     "westMid": 0,
-    "westHigh": 79.7
+    "westHigh": 91.4
    }
   },
   {
    "date": "2027-01-04",
    "sunset": "16:57",
-   "score": 1.5,
-   "label": "Dull",
-   "reason": "No haze forecast yet for this evening, overcast",
+   "score": 4,
+   "label": "Colourful",
+   "reason": "Light haze softens the colours, mid/high clouds to catch the colour",
+   "inputs": {
+    "aod": 0.25050151348114014,
+    "high": 43.7,
+    "mid": 1.6,
+    "low": 7,
+    "rh": 54.5,
+    "westLow": 12.5,
+    "westMid": 0,
+    "westHigh": 63.3
+   }
+  },
+  {
+   "date": "2027-01-05",
+   "sunset": "16:58",
+   "score": 2.5,
+   "label": "Clean",
+   "reason": "No haze forecast yet for this evening",
    "inputs": {
     "aod": null,
-    "high": 98.4,
-    "mid": 0,
-    "low": 9.4,
-    "rh": 61.1,
-    "westLow": 17.2,
-    "westMid": 0.8,
-    "westHigh": 50.8
+    "high": 0,
+    "mid": 3.9,
+    "low": 28.9,
+    "rh": 58.1,
+    "westLow": 21.1,
+    "westMid": 0,
+    "westHigh": 0
    }
   }
  ]

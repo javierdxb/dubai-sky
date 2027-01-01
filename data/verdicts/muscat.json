@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31T02:44:05.482Z",
+ "generated_at": "2027-01-01T02:46:55.013Z",
  "city": "muscat",
  "name": "Muscat (Qurum)",
  "status": "beta",
@@ -7,12 +7,12 @@
  "window": "10:00-16:00",
  "days": [
   {
-   "date": "2026-12-31",
+   "date": "2027-01-01",
    "verdict": "Milky",
    "level": 2,
    "reason": "Moderate haze",
    "cloudy": true,
-   "aod": 0.331,
+   "aod": 0.301,
    "morning": {
     "verdict": "Gray",
     "level": 3,
@@ -21,26 +21,12 @@
    }
   },
   {
-   "date": "2027-01-01",
-   "verdict": "Gray",
-   "level": 3,
-   "reason": "Heavy haze",
-   "cloudy": true,
-   "aod": 0.41,
-   "morning": {
-    "verdict": "Gray",
-    "level": 3,
-    "clearsBy": null,
-    "trend": "same"
-   }
-  },
-  {
    "date": "2027-01-02",
    "verdict": "Milky",
    "level": 2,
    "reason": "Moderate haze",
    "cloudy": false,
-   "aod": 0.234,
+   "aod": 0.326,
    "morning": {
     "verdict": "Milky",
     "level": 2,
@@ -50,28 +36,42 @@
   },
   {
    "date": "2027-01-03",
-   "verdict": "Clear blue",
-   "level": 0,
-   "reason": "Very little haze",
+   "verdict": "Blue",
+   "level": 1,
+   "reason": "Light haze",
    "cloudy": false,
-   "aod": 0.098,
+   "aod": 0.161,
    "morning": {
-    "verdict": "Clear blue",
-    "level": 0,
-    "clearsBy": null,
-    "trend": "same"
+    "verdict": "Milky",
+    "level": 2,
+    "clearsBy": 10,
+    "trend": "hazier"
    }
   },
   {
    "date": "2027-01-04",
-   "verdict": "Clear blue",
-   "level": 0,
-   "reason": "Very little haze",
+   "verdict": "Blue",
+   "level": 1,
+   "reason": "Light haze",
    "cloudy": false,
-   "aod": 0.098,
+   "aod": 0.127,
    "morning": {
     "verdict": "Clear blue",
     "level": 0,
+    "clearsBy": null,
+    "trend": "clearer"
+   }
+  },
+  {
+   "date": "2027-01-05",
+   "verdict": "Blue",
+   "level": 1,
+   "reason": "Light haze",
+   "cloudy": true,
+   "aod": 0.199,
+   "morning": {
+    "verdict": "Blue",
+    "level": 1,
     "clearsBy": null,
     "trend": "same"
    }
