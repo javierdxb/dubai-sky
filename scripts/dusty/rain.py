@@ -9,8 +9,9 @@ FC = next(d for d in json.load(open("/home/claude/dubai-sky/data/verdicts/dubai.
 assert FC["level"] <= 1, "The sky is not blue on " + DAY + ": this episode does not fit"
 LINES = [("ra", "You washed your car for New Year?"), ("rb", "Cute. I was right above it."), ("rc", "Then it rained."), ("rd", "Clean sky."),
          ("re", "Guess where I landed."), ("rf", "Check the app. The view is back."), ("rg", "Now tell whoever just washed their car.")]
-N.LINES = LINES; N.GAP = [.12, .25, .45, .55, .6, .35, .6]
+N.LINES = LINES; N.GAP = [.05, .15, .3, .4, .45, .25, .4]
 CL, AT, TOTAL = N.voices(); N.AT = AT
+C1 = AT[1][0] - .08
 C2, C3, C4, C5 = AT[2][0] - .1, AT[4][0] - .12, AT[5][0] - .12, AT[6][0] - .1
 ENV = np.zeros(int(TOTAL * FPS) + 2)
 for a, (t0, t1) in zip(CL, AT):
@@ -55,9 +56,13 @@ def raindrops(cr, t, k):
         x = rnd.random() * (W + 200); y = (rnd.random() * 2000 + t * (1500 + rnd.random() * 500)) % 2000 - 60; cr.move_to(x, y); cr.line_to(x - 13, y + 62)
     cr.stroke()
 def s1(cr, t):
-    sky(cr, HAZY, HAZY_LOW); town(cr, (0x6E, 0x7D, 0x8C)); road(cr); car(cr, 450, 1325, 0, 1, t); lean = span(t, AT[1][0], AT[1][0] + .3)
+    if t < C1:                                                        # first frame: the payoff, readable with the sound off
+        sky(cr, BLUE, BLUE_LOW); town(cr, NAVY); road(cr); car(cr, 450, 1325, 1, 0, t)
+        dusty(cr, 440, 1325 - 262 - 78, 150, t, 1, look=(0, 0), wave=1, squash=.14, talk=N.mouth(t))
+        hook(cr, ["You washed", "your car?"], SUN, 132); return
+    sky(cr, HAZY, HAZY_LOW); town(cr, (0x6E, 0x7D, 0x8C)); road(cr); car(cr, 450, 1325, 0, 1, t); lean = span(t, C1 + .1, C1 + .4)
     dusty(cr, 470 + 30 * math.sin(t * 1.3), 745 + lean * 40, 232, t, 1, look=(0, .9 - lean * .75), wave=lean, talk=N.mouth(t))
-    hook(cr, ["You washed", "your car?"], size=132)
+    hook(cr, ["Earlier:", "I was above it."], size=112)
 def s2(cr, t):
     k = span(t, AT[3][0] - .15, AT[3][0] + .55); wet = 1 - k; q = clamp((t - C2) / (AT[3][0] - C2)); q = q * q
     sky(cr, mixc(STORM, BLUE, k), mixc(STORM_LOW, BLUE_LOW, k)); town(cr, mixc((0x39, 0x44, 0x52), NAVY, k)); road(cr, 1)
@@ -85,7 +90,7 @@ def s5(cr, t):
     text(cr, "Beta. Link in bio.", 420, 755, 40, WHITE, clamp(e), anchor="center")
 def draw(cr, t):
     (s1 if t < C2 else s2 if t < C3 else s3 if t < C4 else s4 if t < C5 else s5)(cr, t)
-    wipe(cr, t, C4, BODY, 1); wipe(cr, t, C5, BLUE, 2); N.cap(cr, t)
+    wipe(cr, t, C1, HAZY, 1); wipe(cr, t, C4, BODY, 1); wipe(cr, t, C5, BLUE, 2); N.cap(cr, t)
 def sound(out):
     n = int(TOTAL * SR); v = np.zeros(n); m = np.zeros(n); fx = np.zeros(n); rng = np.random.default_rng(2)
     for a, (t0, _) in zip(CL, AT): i = int(t0 * SR); a = a[:n - i]; v[i:i + len(a)] += a * .82
@@ -104,14 +109,14 @@ def sound(out):
         i = int(at * SR); L = min(int(1.5 * SR), n - i); w = np.convolve(rng.standard_normal(L), np.ones(140) / 140, "same"); fx[i:i + L] += g * w * 4 * np.exp(-np.arange(L) / SR * 2.6)
     i = int((C3 + .15) * SR); L = min(int(.25 * SR), n - i); x = np.arange(L) / SR; fx[i:i + L] += .5 * np.sin(6.283 * (170 * x - 230 * x * x)) * np.exp(-x * 14)   # splat
     for at, f in ((AT[3][0], 784), (AT[3][0] + .1, 1046), (AT[5][0] + .65, 784), (AT[5][0] + .75, 1175)): tone(fx, at, f, .7, .13, 3)
-    for c in (C4, C5): i = max(0, int((c - .22) * SR)); L = min(int(.45 * SR), n - i); fx[i:i + L] += .2 * np.convolve(rng.standard_normal(L), np.ones(14) / 14, "same") * np.sin(np.linspace(0, np.pi, L)) ** 2
+    for c in (C1, C4, C5): i = max(0, int((c - .22) * SR)); L = min(int(.45 * SR), n - i); fx[i:i + L] += .2 * np.convolve(rng.standard_normal(L), np.ones(14) / 14, "same") * np.sin(np.linspace(0, np.pi, L)) ** 2
     env = np.convolve(np.abs(v), np.ones(2400) / 2400, "same"); duck = 1 - .5 * np.clip(env / .08, 0, 1); x = v + m * duck * .8 + fx * (.55 + .45 * duck) * .8; f = int(.35 * SR); x[-f:] *= np.linspace(1, 0, f); sf.write(out, np.clip(x / np.abs(x).max() * .93, -1, 1), SR)
 surf = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
 def frame(t): cr = cairo.Context(surf); draw(cr, t); surf.flush()
 print(DAY, FC["verdict"], "| total", round(TOTAL, 2), [round(a, 2) for a, _ in AT])
 if stills:
     os.makedirs("st3", exist_ok=True); [os.remove("st3/" + f) for f in os.listdir("st3")]
-    for i, t in enumerate([0, AT[1][0] + .6, AT[2][0] + .3, AT[2][1] + .15, AT[3][0] + .5, AT[4][0] + .15, AT[4][0] + 1.0, AT[5][0] + 1.2, AT[6][0] + .4, AT[6][0] + 1.6]): frame(t); surf.write_to_png(f"st3/{i:02d}.png")
+    for i, t in enumerate([0, AT[1][0] + .8, AT[2][0] + .3, AT[2][1] + .15, AT[3][0] + .5, AT[4][0] + .15, AT[4][0] + 1.0, AT[5][0] + 1.2, AT[6][0] + .4, AT[6][0] + 1.6]): frame(t); surf.write_to_png(f"st3/{i:02d}.png")
     subprocess.run("ffmpeg -v error -y -i st3/%02d.png -vf scale=380:-1,tile=5x2 -frames:v 1 sheet3.png", shell=True, check=True); sys.exit()
 sound("mix3.wav"); final = "Dusty and the rain.mp4"
 ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "bgra", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", "mix3.wav", "-map", "0:v", "-map", "1:a", "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-c:v", "libx264", "-preset", "veryfast", "-crf", "17", "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-af", "loudnorm=I=-15:TP=-1.5", "-ar", "48000", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", "-shortest", "rain.part.mp4"], stdin=subprocess.PIPE)
