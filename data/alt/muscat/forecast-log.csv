@@ -94,3 +94,8 @@ run_at_utc,run_date,target_date,lead_days,source,rules,verdict,level,reason,clou
 2027-01-01T02:46:55.013Z,2027-01-01,2027-01-03,2,forecast-alt,v1,Blue,1,Light haze,false,0.161,,21.3,53.1,55,1,16.4,0,0.062,1
 2027-01-01T02:46:55.013Z,2027-01-01,2027-01-04,3,forecast-alt,v1,Blue,1,Light haze,false,0.127,,15,26.3,57,6,2.9,0,0.014,2
 2027-01-01T02:46:55.013Z,2027-01-01,2027-01-05,4,forecast-alt,v1,Blue,1,Light haze,true,0.199,,18.8,27.7,50,97,3.2,0,0.04,0
+2027-01-02T02:40:35.151Z,2027-01-02,2027-01-02,0,forecast-alt,v1,Blue,1,Light haze,false,0.182,,19.6,44.3,59,19,31,0.1,0.041,19
+2027-01-02T02:40:35.151Z,2027-01-02,2027-01-03,1,forecast-alt,v1,Blue,1,Light haze,false,0.143,,22.8,57.5,51,4,15.5,0,0.04,4
+2027-01-02T02:40:35.151Z,2027-01-02,2027-01-04,2,forecast-alt,v1,Blue,1,Light haze,false,0.128,,14.9,26.9,52,16,12.5,0,0.019,16
+2027-01-02T02:40:35.151Z,2027-01-02,2027-01-05,3,forecast-alt,v1,Milky,2,Moderate haze,false,0.206,,16.1,23.1,48,10,3.6,0,0.049,2
+2027-01-02T02:40:35.151Z,2027-01-02,2027-01-06,4,forecast-alt,v1,Milky,2,Moderate haze,false,0.25,,24.5,49.7,55,0,1.4,0,0.07,0

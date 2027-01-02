@@ -94,3 +94,8 @@ run_at_utc,run_date,target_date,lead_days,source,rules,verdict,level,reason,clou
 2027-01-01T02:46:55.013Z,2027-01-01,2027-01-03,2,forecast-alt,v1,Clear blue,0,Very little haze,false,0.075,,12.5,18.8,49,0,16.2,0,0.007,0
 2027-01-01T02:46:55.013Z,2027-01-01,2027-01-04,3,forecast-alt,v1,Blue,1,Light haze,false,0.145,,21.3,50.8,60,0,9.4,0,0.062,0
 2027-01-01T02:46:55.013Z,2027-01-01,2027-01-05,4,forecast-alt,v1,Milky,2,Moderate haze,true,0.257,,27.5,58.4,63,86,6.8,0,0.114,7
+2027-01-02T02:40:35.151Z,2027-01-02,2027-01-02,0,forecast-alt,v1,Blue,1,Rain has washed the air,false,0.232,,35,106.5,51,14,29.9,4.1,0.092,14
+2027-01-02T02:40:35.151Z,2027-01-02,2027-01-03,1,forecast-alt,v1,Clear blue,0,Very little haze,false,0.072,,13.6,21.8,49,3,19.5,0,0.008,0
+2027-01-02T02:40:35.151Z,2027-01-02,2027-01-04,2,forecast-alt,v1,Blue,1,Light haze,false,0.145,,26.3,67.1,46,12,14.6,0,0.063,0
+2027-01-02T02:40:35.151Z,2027-01-02,2027-01-05,3,forecast-alt,v1,Milky,2,Moderate haze,true,0.279,,34.4,78.2,67,97,0.7,1.1,0.113,6
+2027-01-02T02:40:35.151Z,2027-01-02,2027-01-06,4,forecast-alt,v1,Milky,2,Humid air thickens the haze,false,0.181,,18.1,35.8,71,0,4,0,0.026,0
